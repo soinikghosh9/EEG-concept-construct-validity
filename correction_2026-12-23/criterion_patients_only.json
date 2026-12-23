@@ -1,0 +1,4023 @@
+{
+  "provenance": {
+    "git_commit": "6a343600fac0c52198c7efd15f3c50954b12ae86",
+    "git_dirty": true,
+    "git_branch": "repo-refresh-2026-10",
+    "script": "269_criterion_patients_only.py",
+    "argv": [
+      "--plan",
+      "correction_2026-12-23/00-analysis-plan.md"
+    ],
+    "written_utc": "2026-12-23T04:06:05Z",
+    "env": {
+      "NCG_NORM": null,
+      "NCG_CLIP": null,
+      "NCG_MEMMAP": null,
+      "NCG_NUM_WORKERS": null,
+      "NCG_CACHE_BANDS": null,
+      "NCG_HYBRID": null,
+      "NCG_SSL_CKPT": null,
+      "NCG_ORDINAL_STAGING": null,
+      "NCG_LABEL_SMOOTH": null,
+      "NCG_BLIND_TRAIN": null,
+      "NCG_NO_GRAPH": null
+    },
+    "versions": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.0",
+      "torch": "2.11.0+cu128",
+      "mne": "1.12.1",
+      "mne_icalabel": "0.9.0",
+      "xgboost": "absent"
+    },
+    "note": "Local folder path removed from argv for release; nothing else was changed."
+  },
+  "plan_sha256": "e94a4cae6df74737532d083f3ab5828aebc6daff5bcca9276b7886f28e1a8a72",
+  "gate_all87": {
+    "max_abs_difference": 0.0,
+    "relative": {
+      "pdr_frequency": {
+        "rho_mmse": 0.3869279421973609,
+        "rho_artefact": 0.1789020922942334,
+        "williams_p": 0.1588770485583122,
+        "verdict": "unresolvable"
+      },
+      "pdr_prominence": {
+        "rho_mmse": 0.30486221793616874,
+        "rho_artefact": -0.31552088649121524,
+        "williams_p": 0.939145751492884,
+        "verdict": "unresolvable"
+      },
+      "pdr_variability": {
+        "rho_mmse": -0.2591996243185901,
+        "rho_artefact": 0.17892031785375806,
+        "williams_p": 0.5803378129935015,
+        "verdict": "unresolvable"
+      },
+      "posterior_maximality": {
+        "rho_mmse": -0.16442669683147973,
+        "rho_artefact": 0.08716479976098095,
+        "williams_p": 0.6038444815965627,
+        "verdict": "unresolvable"
+      },
+      "ap_gradient_alpha": {
+        "rho_mmse": 0.2734715183580991,
+        "rho_artefact": 0.02168841583436611,
+        "williams_p": 0.10364959038469146,
+        "verdict": "unresolvable"
+      },
+      "ap_gradient_freq": {
+        "rho_mmse": 0.00777533534003333,
+        "rho_artefact": -0.0992199460523438,
+        "williams_p": 0.5429561238210523,
+        "verdict": "unresolvable"
+      },
+      "asymmetry_alpha": {
+        "rho_mmse": -0.31891009271017856,
+        "rho_artefact": 0.14423707807829697,
+        "williams_p": 0.22525686266832712,
+        "verdict": "unresolvable"
+      },
+      "asymmetry_freq": {
+        "rho_mmse": -0.2106807850658971,
+        "rho_artefact": 0.30106801778814607,
+        "williams_p": 0.5276689464833564,
+        "verdict": "unresolvable"
+      },
+      "theta_alpha_ratio": {
+        "rho_mmse": -0.45860477302102953,
+        "rho_artefact": 0.0902711963257272,
+        "williams_p": 0.008139037551401884,
+        "verdict": "criterion-dominated"
+      },
+      "slowing_ratio": {
+        "rho_mmse": -0.42567394099265293,
+        "rho_artefact": -0.12409783480352846,
+        "williams_p": 0.040571920441969,
+        "verdict": "criterion-dominated"
+      },
+      "rel_alpha": {
+        "rho_mmse": 0.34652980131901245,
+        "rho_artefact": -0.27048552890573735,
+        "williams_p": 0.5859895274220945,
+        "verdict": "unresolvable"
+      },
+      "rel_theta": {
+        "rho_mmse": -0.45070809391218414,
+        "rho_artefact": -0.20591237150980532,
+        "williams_p": 0.088296160601671,
+        "verdict": "unresolvable"
+      },
+      "aperiodic_exponent": {
+        "rho_mmse": -0.49166628295428044,
+        "rho_artefact": -0.30234380695487345,
+        "williams_p": 0.16783882192039123,
+        "verdict": "unresolvable"
+      },
+      "spectral_edge": {
+        "rho_mmse": 0.37430693416507343,
+        "rho_artefact": 0.03724427028905728,
+        "williams_p": 0.02570971960013524,
+        "verdict": "criterion-dominated"
+      },
+      "spectral_entropy": {
+        "rho_mmse": -0.0068512558698492956,
+        "rho_artefact": 0.3135525260625501,
+        "williams_p": 0.035626168840173555,
+        "verdict": "ARTEFACT-DOMINATED"
+      }
+    },
+    "amplitude": {
+      "amp_posterior_maximality": {
+        "rho_mmse": 0.3302230656178861,
+        "rho_artefact": -0.08068455201574688,
+        "williams_p_published_formula": 0.056520381843559564,
+        "williams_p_script129_formula": 0.08463503380578774
+      },
+      "amp_ap_gradient_alpha": {
+        "rho_mmse": 0.4514361565250564,
+        "rho_artefact": -0.1900379091638113,
+        "williams_p_published_formula": 0.040265104813386854,
+        "williams_p_script129_formula": 0.056959132330869355
+      },
+      "amp_asymmetry_alpha": {
+        "rho_mmse": 0.09966990487500108,
+        "rho_artefact": -0.004027848654953706,
+        "williams_p_published_formula": 0.47077773662213707,
+        "williams_p_script129_formula": 0.5246090650378046
+      }
+    },
+    "amplitude_control_arm": {
+      "amp_posterior_maximality": {
+        "rho_mmse": 0.08296180132318876,
+        "rho_artefact": 0.02575271560836917,
+        "williams_p": 0.7176341411804512
+      },
+      "amp_ap_gradient_alpha": {
+        "rho_mmse": 0.04094885490603388,
+        "rho_artefact": 0.24719326383319967,
+        "williams_p": 0.18401995513124203
+      },
+      "amp_asymmetry_alpha": {
+        "rho_mmse": -0.3295883443656385,
+        "rho_artefact": 0.12901873587519136,
+        "williams_p": 0.1635478148330709
+      }
+    }
+  },
+  "signs": {
+    "n_caueeg": 1098,
+    "cognition": {
+      "pdr_frequency": 1.0,
+      "pdr_prominence": 1.0,
+      "pdr_variability": -1.0,
+      "posterior_maximality": -1.0,
+      "ap_gradient_alpha": 1.0,
+      "ap_gradient_freq": 1.0,
+      "asymmetry_alpha": -1.0,
+      "asymmetry_freq": -1.0,
+      "theta_alpha_ratio": -1.0,
+      "slowing_ratio": -1.0,
+      "rel_alpha": 1.0,
+      "rel_theta": -1.0,
+      "aperiodic_exponent": -1.0,
+      "spectral_edge": 1.0,
+      "spectral_entropy": 1.0
+    },
+    "artefact": {
+      "pdr_frequency": 1.0,
+      "pdr_prominence": -1.0,
+      "pdr_variability": 1.0,
+      "posterior_maximality": 1.0,
+      "ap_gradient_alpha": -1.0,
+      "ap_gradient_freq": 1.0,
+      "asymmetry_alpha": 1.0,
+      "asymmetry_freq": 1.0,
+      "theta_alpha_ratio": 1.0,
+      "slowing_ratio": -1.0,
+      "rel_alpha": -1.0,
+      "rel_theta": -1.0,
+      "aperiodic_exponent": -1.0,
+      "spectral_edge": -1.0,
+      "spectral_entropy": 1.0
+    }
+  },
+  "primary": {
+    "cohorts": {
+      "ds004504": {
+        "n": 58,
+        "rho_artefact_cognition": 0.11007933915090856,
+        "cognition_range": [
+          4.0,
+          27.0
+        ],
+        "concepts": {
+          "pdr_frequency": {
+            "rho_cognition": -0.0030008762294284315,
+            "ci95": [
+              -0.2706899867063849,
+              0.2651190005333894
+            ],
+            "p": 0.982911647638377,
+            "rho_artefact": 0.23688835067482192,
+            "williams_t": 1.1818137343453472,
+            "williams_p": 0.24245793299893936,
+            "D": 0.23988922690425035,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "pdr_prominence": {
+            "rho_cognition": -0.017132800942848803,
+            "ci95": [
+              -0.28373718236986584,
+              0.25193029028843866
+            ],
+            "p": 0.9026640283168635,
+            "rho_artefact": -0.268203366908267,
+            "williams_t": 1.4302648971288474,
+            "williams_p": 0.15840205649728123,
+            "D": 0.2853361678511158,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "pdr_variability": {
+            "rho_cognition": 0.08830990717583798,
+            "ci95": [
+              -0.18394883806969597,
+              0.3479837556131202
+            ],
+            "p": 0.5274162600818363,
+            "rho_artefact": 0.13126768199991834,
+            "williams_t": 0.23885074897659828,
+            "williams_p": 0.8121254828764228,
+            "D": 0.21957758917575632,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "posterior_maximality": {
+            "rho_cognition": 0.20003950585749583,
+            "ci95": [
+              -0.07171032175219615,
+              0.4441437195424268
+            ],
+            "p": 0.14781569515068194,
+            "rho_artefact": -0.015122763707561795,
+            "williams_t": -0.9277305187381135,
+            "williams_p": 0.3576756479848524,
+            "D": 0.18491674214993403,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "ap_gradient_alpha": {
+            "rho_cognition": 0.006353802646896929,
+            "ci95": [
+              -0.2619989118771817,
+              0.2737944754634548
+            ],
+            "p": 0.9638278163424031,
+            "rho_artefact": 0.10341756592016521,
+            "williams_t": 0.5372502157486644,
+            "williams_p": 0.5933018202938054,
+            "D": -0.10977136856706214,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "ap_gradient_freq": {
+            "rho_cognition": 0.03415627310158161,
+            "ci95": [
+              -0.23590919313047623,
+              0.29932398349191397
+            ],
+            "p": 0.8073206217708515,
+            "rho_artefact": -0.2047325606831459,
+            "williams_t": 0.8566527835721574,
+            "williams_p": 0.3954225121111943,
+            "D": -0.23888883378472753,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "asymmetry_alpha": {
+            "rho_cognition": 0.005355927277392039,
+            "ci95": [
+              -0.26292807835540555,
+              0.27287112054460405
+            ],
+            "p": 0.969505812621669,
+            "rho_artefact": 0.058813536326075076,
+            "williams_t": 0.29491123692035487,
+            "williams_p": 0.7691925578801517,
+            "D": 0.06416946360346712,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "asymmetry_freq": {
+            "rho_cognition": 0.21185541148646714,
+            "ci95": [
+              -0.05942408343498984,
+              0.45399455270275196
+            ],
+            "p": 0.12469482780025937,
+            "rho_artefact": 0.16800740608609455,
+            "williams_t": -0.2482753935609614,
+            "williams_p": 0.804863088446564,
+            "D": 0.3798628175725617,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "theta_alpha_ratio": {
+            "rho_cognition": -0.034940653834557224,
+            "ci95": [
+              -0.30003877299212073,
+              0.23516744316274485
+            ],
+            "p": 0.802982369992873,
+            "rho_artefact": -0.10023219032915277,
+            "williams_t": 0.361275150466727,
+            "williams_p": 0.7193034534213798,
+            "D": -0.13517284416371,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "slowing_ratio": {
+            "rho_cognition": -0.21533492079637184,
+            "ci95": [
+              -0.4568841553304859,
+              0.055790338752959336
+            ],
+            "p": 0.1184330485927665,
+            "rho_artefact": -0.29562760770477603,
+            "williams_t": 0.46586893001342644,
+            "williams_p": 0.643183005222338,
+            "D": 0.08029268690840419,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "rel_alpha": {
+            "rho_cognition": 0.12031427802341424,
+            "ci95": [
+              -0.15250825435740198,
+              0.37609823471323556
+            ],
+            "p": 0.38818211850612183,
+            "rho_artefact": -0.181540945164929,
+            "williams_t": 0.30781120855988076,
+            "williams_p": 0.7594101401779754,
+            "D": 0.06122666714151476,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "rel_theta": {
+            "rho_cognition": 0.06945566493322033,
+            "ci95": [
+              -0.20221378955384137,
+              0.331199555768509
+            ],
+            "p": 0.6195157285076094,
+            "rho_artefact": -0.4257706886703239,
+            "williams_t": 1.9105799487217328,
+            "williams_p": 0.061374174661622094,
+            "D": 0.4952263536035443,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "aperiodic_exponent": {
+            "rho_cognition": -0.15938353479392084,
+            "ci95": [
+              -0.40979217391895284,
+              0.11336382472213452
+            ],
+            "p": 0.2512259929900492,
+            "rho_artefact": -0.49474411699106907,
+            "williams_t": 2.090384742184545,
+            "williams_p": 0.041305668635931214,
+            "D": 0.33536058219714826,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "spectral_edge": {
+            "rho_cognition": 0.22095420668934915,
+            "ci95": [
+              -0.049906763158683705,
+              0.46154002283872086
+            ],
+            "p": 0.10882517288610775,
+            "rho_artefact": 0.18602834064140283,
+            "williams_t": -0.19853242676207558,
+            "williams_p": 0.843374089494104,
+            "D": -0.406982547330752,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "spectral_entropy": {
+            "rho_cognition": 0.25401757775869693,
+            "ci95": [
+              -0.014903374935601631,
+              0.48866891560097486
+            ],
+            "p": 0.06379357036935691,
+            "rho_artefact": 0.30627721860467644,
+            "williams_t": 0.3061479921764273,
+            "williams_p": 0.760669222970527,
+            "D": 0.052259640845979505,
+            "p_holm_within_cohort_unplanned": 0.9569035555403537
+          }
+        }
+      },
+      "P-ADIC": {
+        "n": 42,
+        "rho_artefact_cognition": 0.061913696752535885,
+        "cognition_range": [
+          3.0,
+          30.0
+        ],
+        "concepts": {
+          "pdr_frequency": {
+            "rho_cognition": 0.5568170129201161,
+            "ci95": [
+              0.29595311820895365,
+              0.740387973105229
+            ],
+            "p": 0.00013868192647869862,
+            "rho_artefact": 0.12308564946114578,
+            "williams_t": -2.3182691960228405,
+            "williams_p": 0.025768583199566875,
+            "D": -0.43373136345897034,
+            "p_holm_within_cohort_unplanned": 0.0019415469707017806
+          },
+          "pdr_prominence": {
+            "rho_cognition": 0.0776765014375647,
+            "ci95": [
+              -0.2404920240174164,
+              0.3807725226060782
+            ],
+            "p": 0.6368470500127498,
+            "rho_artefact": -0.3055668098209221,
+            "williams_t": 1.019099994136065,
+            "williams_p": 0.31443603399679754,
+            "D": 0.2278903083833574,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "pdr_variability": {
+            "rho_cognition": 0.015681553114487434,
+            "ci95": [
+              -0.2981125130878882,
+              0.3264167490779614
+            ],
+            "p": 0.9242139095120747,
+            "rho_artefact": -0.027631472328012316,
+            "williams_t": 0.05122845247357291,
+            "williams_p": 0.9594049692075719,
+            "D": -0.011949919213524882,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "posterior_maximality": {
+            "rho_cognition": -0.19355644581897022,
+            "ci95": [
+              -0.4770506535007548,
+              0.12642013492227813
+            ],
+            "p": 0.23441945309310874,
+            "rho_artefact": 0.023124691096110317,
+            "williams_t": -0.7423068234213019,
+            "williams_p": 0.4623490532859851,
+            "D": -0.1704317547228599,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "ap_gradient_alpha": {
+            "rho_cognition": 0.20841027843865426,
+            "ci95": [
+              -0.11115943646071481,
+              0.4889187415957213
+            ],
+            "p": 0.19951144611451188,
+            "rho_artefact": 0.048699457094238716,
+            "williams_t": -0.7424881971030237,
+            "williams_p": 0.4622404508340505,
+            "D": -0.25710973553289296,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "ap_gradient_freq": {
+            "rho_cognition": -0.006256370931686697,
+            "ci95": [
+              -0.3179689815286397,
+              0.30667684572426634
+            ],
+            "p": 0.9697278438344278,
+            "rho_artefact": -0.2274532047646058,
+            "williams_t": 1.0327494975456992,
+            "williams_p": 0.3080831853930579,
+            "D": -0.2211968338329191,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "asymmetry_alpha": {
+            "rho_cognition": -0.18305978842974194,
+            "ci95": [
+              -0.46860109869371147,
+              0.13711374416444858
+            ],
+            "p": 0.26142025634187105,
+            "rho_artefact": 0.2438214083137509,
+            "williams_t": 0.27040824884836134,
+            "williams_p": 0.7882721002201261,
+            "D": 0.060761619884008966,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "asymmetry_freq": {
+            "rho_cognition": 0.032744382928178425,
+            "ci95": [
+              -0.28247852291219044,
+              0.3415848785668147
+            ],
+            "p": 0.8425068718125597,
+            "rho_artefact": 0.24592820679037355,
+            "williams_t": 0.9988643701901003,
+            "williams_p": 0.3240178604440245,
+            "D": 0.27867258971855197,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "theta_alpha_ratio": {
+            "rho_cognition": -0.5334978121747384,
+            "ci95": [
+              -0.7250217616181122,
+              -0.2653847953858535
+            ],
+            "p": 0.00030712907543638073,
+            "rho_artefact": -0.059881695162466574,
+            "williams_t": -2.4944797138721153,
+            "williams_p": 0.01695904722471009,
+            "D": -0.5933795073372049,
+            "p_holm_within_cohort_unplanned": 0.003992677980672949
+          },
+          "slowing_ratio": {
+            "rho_cognition": -0.41608929274243606,
+            "ci95": [
+              -0.6446458332822276,
+              -0.11925337278628816
+            ],
+            "p": 0.007213772080144488,
+            "rho_artefact": -0.18953083218539826,
+            "williams_t": -1.1296676441044993,
+            "williams_p": 0.26551665639580024,
+            "D": -0.2265584605570378,
+            "p_holm_within_cohort_unplanned": 0.07935149288158937
+          },
+          "rel_alpha": {
+            "rho_cognition": 0.3308563952445225,
+            "ci95": [
+              0.020657106280306637,
+              0.5829496728491549
+            ],
+            "p": 0.03704051828437622,
+            "rho_artefact": -0.21886394943683657,
+            "williams_t": -0.5126904147695347,
+            "williams_p": 0.6110596647408311,
+            "D": -0.11199244580768591,
+            "p_holm_within_cohort_unplanned": 0.37040518284376217
+          },
+          "rel_theta": {
+            "rho_cognition": -0.5995553390248849,
+            "ci95": [
+              -0.7680610353267139,
+              -0.353399509566504
+            ],
+            "p": 2.6668494308512927e-05,
+            "rho_artefact": -0.3762255894984199,
+            "williams_t": -1.2942731401339,
+            "williams_p": 0.20318275932172347,
+            "D": -0.223329749526465,
+            "p_holm_within_cohort_unplanned": 0.0004000274146276939
+          },
+          "aperiodic_exponent": {
+            "rho_cognition": -0.42080188383383643,
+            "ci95": [
+              -0.6479723608765924,
+              -0.12488115684858953
+            ],
+            "p": 0.006499347607849802,
+            "rho_artefact": -0.2746130783566972,
+            "williams_t": -0.7412327150277199,
+            "williams_p": 0.46299250812599957,
+            "D": -0.14618880547713925,
+            "p_holm_within_cohort_unplanned": 0.07799217129419762
+          },
+          "spectral_edge": {
+            "rho_cognition": 0.23221698860728027,
+            "ci95": [
+              -0.08638219344424602,
+              0.507725953256266
+            ],
+            "p": 0.15136568215039278,
+            "rho_artefact": 0.004942873348999271,
+            "williams_t": -1.0622704680921338,
+            "williams_p": 0.2946467552738046,
+            "D": -0.23715986195627953,
+            "p_holm_within_cohort_unplanned": 1.0
+          },
+          "spectral_entropy": {
+            "rho_cognition": 0.10920211080762235,
+            "ci95": [
+              -0.21030481258231762,
+              0.4076327138063541
+            ],
+            "p": 0.5060269088205614,
+            "rho_artefact": 0.23280123166680172,
+            "williams_t": 0.5786770755682811,
+            "williams_p": 0.5661342858444476,
+            "D": 0.12359912085917937,
+            "p_holm_within_cohort_unplanned": 1.0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "pdr_frequency": {
+        "rho": 0.29736185514586666,
+        "ci95": [
+          -0.3021196565610471,
+          0.7282995894356086
+        ],
+        "p": 0.33119144476686624,
+        "fixed_rho": 0.2558845303758931,
+        "fixed_ci95": [
+          0.052400558255847406,
+          0.4389670507802327
+        ],
+        "fixed_p": 0.01423521524675553,
+        "Q": 8.51168779481002,
+        "I2": 0.8825144878305161,
+        "tau2": 0.17580773571043967,
+        "p_holm": 1.0,
+        "expected_sign": 1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": -0.03959165633155398,
+        "D_ci95": [
+          -0.31050343351114906,
+          0.2145509360361728
+        ],
+        "D_p": 0.7637236276372362,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "pdr_prominence": {
+        "rho": 0.02268682326841356,
+        "ci95": [
+          -0.18442559737059566,
+          0.22787005269728652
+        ],
+        "p": 0.8316872718351896,
+        "fixed_rho": 0.02268682326841356,
+        "fixed_ci95": [
+          -0.18442559737059566,
+          0.22787005269728652
+        ],
+        "fixed_p": 0.8316872718351896,
+        "Q": 0.1926735248762083,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": 0.2615022474336416,
+        "D_ci95": [
+          -0.04589737328338946,
+          0.5553405742942267
+        ],
+        "D_p": 0.0983901609839016,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "pdr_variability": {
+        "rho": 0.05792241065513443,
+        "ci95": [
+          -0.15012046491032938,
+          0.2610532137271577
+        ],
+        "p": 0.5870249961094564,
+        "fixed_rho": 0.05792241065513443,
+        "fixed_ci95": [
+          -0.15012046491032938,
+          0.2610532137271577
+        ],
+        "fixed_p": 0.5870249961094564,
+        "Q": 0.11340198030678544,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": 0.12351830378020348,
+        "D_ci95": [
+          -0.19843578185009939,
+          0.43892528696906935
+        ],
+        "D_p": 0.45435456454354567,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "posterior_maximality": {
+        "rho": 0.01283708479857287,
+        "ci95": [
+          -0.36057673787129746,
+          0.3827043721296513
+        ],
+        "p": 0.9486085308281589,
+        "fixed_rho": 0.03551873927439659,
+        "fixed_ci95": [
+          -0.17199068297929082,
+          0.24000995975695522
+        ],
+        "fixed_p": 0.7392589368865166,
+        "Q": 3.3977126984618526,
+        "I2": 0.7056843562868924,
+        "tau2": 0.05611740688850177,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": 0.03748491897930677,
+        "D_ci95": [
+          -0.2749315574237053,
+          0.34491532459827745
+        ],
+        "D_p": 0.7973202679732027,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "ap_gradient_alpha": {
+        "rho": 0.09212466506927854,
+        "ci95": [
+          -0.11633524827177003,
+          0.2928105372137664
+        ],
+        "p": 0.3868403521998066,
+        "fixed_rho": 0.09212466506927854,
+        "fixed_ci95": [
+          -0.11633524827177003,
+          0.2928105372137664
+        ],
+        "fixed_p": 0.3868403521998066,
+        "Q": 0.8991531261982719,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": -0.17090111656352386,
+        "D_ci95": [
+          -0.48521822960616573,
+          0.15223567152583056
+        ],
+        "D_p": 0.30516948305169483,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "ap_gradient_freq": {
+        "rho": 0.017215018156542233,
+        "ci95": [
+          -0.18970802342497115,
+          0.2226738614382304
+        ],
+        "p": 0.8718850353910796,
+        "fixed_rho": 0.017215018156542233,
+        "fixed_ci95": [
+          -0.18970802342497115,
+          0.2226738614382304
+        ],
+        "fixed_p": 0.8718850353910796,
+        "Q": 0.034913346491002396,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": 1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": -0.23154853593238148,
+        "D_ci95": [
+          -0.507898768250546,
+          0.045813367603176204
+        ],
+        "D_p": 0.10538946105389461,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "asymmetry_alpha": {
+        "rho": -0.07439455616088664,
+        "ci95": [
+          -0.27640294083830574,
+          0.13390959743541433
+        ],
+        "p": 0.4850993820828886,
+        "fixed_rho": -0.07439455616088664,
+        "fixed_ci95": [
+          -0.27640294083830574,
+          0.13390959743541433
+        ],
+        "fixed_p": 0.4850993820828886,
+        "Q": 0.7753038351046447,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": 0.06275557099645789,
+        "D_ci95": [
+          -0.24630004365892427,
+          0.3562278449382032
+        ],
+        "D_p": 0.6843315668433156,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "asymmetry_freq": {
+        "rho": 0.13775932820934067,
+        "ci95": [
+          -0.0704930421398914,
+          0.334504586808092
+        ],
+        "p": 0.1940768106814773,
+        "fixed_rho": 0.13775932820934067,
+        "fixed_ci95": [
+          -0.0704930421398914,
+          0.334504586808092
+        ],
+        "fixed_p": 0.1940768106814773,
+        "Q": 0.7104192219433637,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": 0.33787963793100445,
+        "D_ci95": [
+          0.021732000586723966,
+          0.6310514741151234
+        ],
+        "D_p": 0.034596540345965404,
+        "D_p_holm": 0.5189481051894811,
+        "verdict": "unresolved",
+        "nominal_verdict": "artefact-dominated"
+      },
+      "theta_alpha_ratio": {
+        "rho": -0.29884264144437944,
+        "ci95": [
+          -0.6946854617815305,
+          0.23592870538198904
+        ],
+        "p": 0.2708645080935931,
+        "fixed_rho": -0.26345892530101356,
+        "fixed_ci95": [
+          -0.44550065986521753,
+          -0.06049674694292896
+        ],
+        "fixed_p": 0.011492683523501962,
+        "Q": 6.701153764194791,
+        "I2": 0.8507719662630127,
+        "tau2": 0.13343298624746497,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": -0.32527986399101105,
+        "D_ci95": [
+          -0.6100714998652979,
+          -0.021649108405019088
+        ],
+        "D_p": 0.0365963403659634,
+        "D_p_holm": 0.5189481051894811,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "slowing_ratio": {
+        "rho": -0.3040882644396764,
+        "ci95": [
+          -0.4863252033839992,
+          -0.09649953140799426
+        ],
+        "p": 0.0046047966520752735,
+        "fixed_rho": -0.3029603196905811,
+        "fixed_ci95": [
+          -0.47926285304146277,
+          -0.1031566373936336
+        ],
+        "fixed_p": 0.0033929924691806696,
+        "Q": 1.0737867316713068,
+        "I2": 0.06871637495134685,
+        "tau2": 0.001726945870882579,
+        "p_holm": 0.0690719497811291,
+        "expected_sign": -1,
+        "artefact_sign": -1,
+        "association": "nominal",
+        "D": -0.04701789555066216,
+        "D_ci95": [
+          -0.2882973286007241,
+          0.18139826407485854
+        ],
+        "D_p": 0.6947305269473053,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "rel_alpha": {
+        "rho": 0.2121374428041707,
+        "ci95": [
+          -0.00048638196634564524,
+          0.4064099107242158
+        ],
+        "p": 0.05051413396976878,
+        "fixed_rho": 0.21114529940176693,
+        "fixed_ci95": [
+          0.0051187472128996535,
+          0.3999763535225381
+        ],
+        "fixed_p": 0.04464898760257449,
+        "Q": 1.0613278610577666,
+        "I2": 0.05778408662205897,
+        "tau2": 0.0014353515059531404,
+        "p_holm": 0.6061696076372254,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": -0.01064083716719616,
+        "D_ci95": [
+          -0.3413838668112212,
+          0.3046639727070492
+        ],
+        "D_p": 0.9461053894610539,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "rel_theta": {
+        "rho": -0.29723934188358203,
+        "ci95": [
+          -0.7830494667848701,
+          0.41383355339266564
+        ],
+        "p": 0.42112057107706424,
+        "fixed_rho": -0.2449085576298738,
+        "fixed_ci95": [
+          -0.42946478739815364,
+          -0.04071573489961286
+        ],
+        "fixed_p": 0.019202067205402806,
+        "Q": 12.405169626182719,
+        "I2": 0.9193884460967491,
+        "tau2": 0.26693295862988903,
+        "p_holm": 1.0,
+        "expected_sign": -1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": 0.19710201294322127,
+        "D_ci95": [
+          -0.040389622229575206,
+          0.41785909799983745
+        ],
+        "D_p": 0.10258974102589741,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "aperiodic_exponent": {
+        "rho": -0.2836055701922529,
+        "ci95": [
+          -0.5172512761377797,
+          -0.010617290867910802
+        ],
+        "p": 0.04194510853399416,
+        "fixed_rho": -0.27428481552896444,
+        "fixed_ci95": [
+          -0.4548054394483183,
+          -0.07211497211083857
+        ],
+        "fixed_p": 0.008372745871644821,
+        "Q": 1.7708792661143318,
+        "I2": 0.43530876489722375,
+        "tau2": 0.018042088806636,
+        "p_holm": 0.5452864109419241,
+        "expected_sign": -1,
+        "artefact_sign": -1,
+        "association": "nominal",
+        "D": 0.13556881497058218,
+        "D_ci95": [
+          -0.09150232813670293,
+          0.3566457633429084
+        ],
+        "D_p": 0.23877612238776122,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "spectral_edge": {
+        "rho": 0.22568467769434597,
+        "ci95": [
+          0.020384033846284982,
+          0.4127229852612532
+        ],
+        "p": 0.03147948095965465,
+        "fixed_rho": 0.22568467769434597,
+        "fixed_ci95": [
+          0.020384033846284982,
+          0.4127229852612532
+        ],
+        "fixed_p": 0.03147948095965465,
+        "Q": 0.0030112890487243712,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 0.44071273343516515,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "nominal",
+        "D": -0.33652419914347087,
+        "D_ci95": [
+          -0.630245272948809,
+          -0.01758490397959357
+        ],
+        "D_p": 0.0397960203979602,
+        "D_p_holm": 0.5189481051894811,
+        "verdict": "unresolved",
+        "nominal_verdict": "criterion-dominated"
+      },
+      "spectral_entropy": {
+        "rho": 0.19427205451336343,
+        "ci95": [
+          -0.012477361220650563,
+          0.3850914801080606
+        ],
+        "p": 0.06531124144656257,
+        "fixed_rho": 0.19427205451336343,
+        "fixed_ci95": [
+          -0.012477361220650563,
+          0.3850914801080606
+        ],
+        "fixed_p": 0.06531124144656257,
+        "Q": 0.481082812748328,
+        "I2": 0.0,
+        "tau2": 0.0,
+        "p_holm": 0.7184236559121883,
+        "expected_sign": 1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": 0.08185793574507307,
+        "D_ci95": [
+          -0.17321604181282277,
+          0.32447809748521167
+        ],
+        "D_p": 0.5309469053094691,
+        "D_p_holm": 1.0,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      }
+    }
+  },
+  "sensitivity": {
+    "ad_only": {
+      "cohorts": {
+        "ds004504": {
+          "n": 36,
+          "rho_artefact_cognition": -0.027838096511854888,
+          "cognition_range": [
+            4.0,
+            23.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": 0.032302696895831616,
+              "ci95": [
+                -0.30857071123715696,
+                0.36582354970897313
+              ],
+              "p": 0.8569176363744825,
+              "rho_artefact": 0.09832689832689832,
+              "williams_t": 0.26569459832022224,
+              "williams_p": 0.792127327545318,
+              "D": 0.06602420143106671,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_prominence": {
+              "rho_cognition": 0.05055503375973647,
+              "ci95": [
+                -0.2919354280923537,
+                0.38155388852732086
+              ],
+              "p": 0.7776995474821347,
+              "rho_artefact": -0.15212355212355214,
+              "williams_t": 0.4228675108678483,
+              "williams_p": 0.6751349036658014,
+              "D": 0.10156851836381567,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": -0.026787602303860365,
+              "ci95": [
+                -0.3610327116301912,
+                0.3135565106773672
+              ],
+              "p": 0.8811589465836965,
+              "rho_artefact": 0.03449163449163449,
+              "williams_t": 0.03176185941843321,
+              "williams_p": 0.974853291552594,
+              "D": 0.007704032187774126,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": 0.1012469803344173,
+              "ci95": [
+                -0.24462139964098314,
+                0.4242585354632788
+              ],
+              "p": 0.5708084907709264,
+              "rho_artefact": 0.08247961672163634,
+              "williams_t": -0.07569554495420129,
+              "williams_p": 0.9401183636727968,
+              "D": 0.18372659705605365,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.0787870655995893,
+              "ci95": [
+                -0.2657898780120019,
+                0.4055131476121603
+              ],
+              "p": 0.6595646636497603,
+              "rho_artefact": 0.031402831402831406,
+              "williams_t": -0.190402502140522,
+              "williams_p": 0.8501602261264525,
+              "D": -0.11018989700242071,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.020353325279893905,
+              "ci95": [
+                -0.31934965527287135,
+                0.35542101251008634
+              ],
+              "p": 0.9095712551253171,
+              "rho_artefact": -0.2702702702702703,
+              "williams_t": 1.0642503848438916,
+              "williams_p": 0.29494095440968726,
+              "D": -0.2906235955501642,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.09703940246349416,
+              "ci95": [
+                -0.4207677739478789,
+                0.24861230030914133
+              ],
+              "p": 0.5870255294529121,
+              "rho_artefact": 0.05868725868725869,
+              "williams_t": -0.15879190794979992,
+              "williams_p": 0.8748006468889136,
+              "D": -0.03835214377623547,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.25789632806265567,
+              "ci95": [
+                -0.08720328298986346,
+                0.5477298419252157
+              ],
+              "p": 0.14096674787245353,
+              "rho_artefact": -0.026254826254826256,
+              "williams_t": -0.9833142622603575,
+              "williams_p": 0.3326076100005091,
+              "D": 0.23164150180782941,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.0685447470716427,
+              "ci95": [
+                -0.3968725343051571,
+                0.27533419650688284
+              ],
+              "p": 0.7016798806722998,
+              "rho_artefact": -0.008236808236808236,
+              "williams_t": -0.24212215631591305,
+              "williams_p": 0.8101839242575086,
+              "D": -0.07678155530845093,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.20353325279893902,
+              "ci95": [
+                -0.5062649400287464,
+                0.14385822333183634
+              ],
+              "p": 0.24943618581077176,
+              "rho_artefact": -0.19974259974259975,
+              "williams_t": -0.015688543460555433,
+              "williams_p": 0.9875773364003742,
+              "D": -0.0037906530563392715,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.2007757055029534,
+              "ci95": [
+                -0.14667259416591266,
+                0.504123672443218
+              ],
+              "p": 0.2560912279884717,
+              "rho_artefact": -0.15315315315315314,
+              "williams_t": -0.20113484055913455,
+              "williams_p": 0.8418277650246413,
+              "D": -0.04762255234980026,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_theta": {
+              "rho_cognition": 0.10596860323144762,
+              "ci95": [
+                -0.24012892832825755,
+                0.42816436998608387
+              ],
+              "p": 0.5528519742638951,
+              "rho_artefact": -0.34543114543114545,
+              "williams_t": 1.0436881971036818,
+              "williams_p": 0.30421532798661843,
+              "D": 0.4513997486625931,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.1777961447030732,
+              "ci95": [
+                -0.4861335494195267,
+                0.1699089533459543
+              ],
+              "p": 0.31601062220950615,
+              "rho_artefact": -0.33462033462033464,
+              "williams_t": 0.6673041461641592,
+              "williams_p": 0.5092176348019899,
+              "D": 0.15682418991726144,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.22217952499084184,
+              "ci95": [
+                -0.12467909492795859,
+                0.5206466873744048
+              ],
+              "p": 0.20741684143336692,
+              "rho_artefact": 0.09009009009009009,
+              "williams_t": -0.5418859070881263,
+              "williams_p": 0.5915375415149615,
+              "D": -0.31226961508093193,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.24358334447873026,
+              "ci95": [
+                -0.1023393704629004,
+                0.5369491132162598
+              ],
+              "p": 0.16544790008092614,
+              "rho_artefact": 0.16756756756756758,
+              "williams_t": -0.3155000663322651,
+              "williams_p": 0.7543686606154589,
+              "D": -0.07601577691116268,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        },
+        "P-ADIC": {
+          "n": 42,
+          "rho_artefact_cognition": 0.061913696752535885,
+          "cognition_range": [
+            3.0,
+            30.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": 0.5568170129201161,
+              "ci95": [
+                0.29595311820895365,
+                0.740387973105229
+              ],
+              "p": 0.00013868192647869862,
+              "rho_artefact": 0.12308564946114578,
+              "williams_t": -2.3182691960228405,
+              "williams_p": 0.025768583199566875,
+              "D": -0.43373136345897034,
+              "p_holm_within_cohort_unplanned": 0.0019415469707017806
+            },
+            "pdr_prominence": {
+              "rho_cognition": 0.0776765014375647,
+              "ci95": [
+                -0.2404920240174164,
+                0.3807725226060782
+              ],
+              "p": 0.6368470500127498,
+              "rho_artefact": -0.3055668098209221,
+              "williams_t": 1.019099994136065,
+              "williams_p": 0.31443603399679754,
+              "D": 0.2278903083833574,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.015681553114487434,
+              "ci95": [
+                -0.2981125130878882,
+                0.3264167490779614
+              ],
+              "p": 0.9242139095120747,
+              "rho_artefact": -0.027631472328012316,
+              "williams_t": 0.05122845247357291,
+              "williams_p": 0.9594049692075719,
+              "D": -0.011949919213524882,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": -0.19355644581897022,
+              "ci95": [
+                -0.4770506535007548,
+                0.12642013492227813
+              ],
+              "p": 0.23441945309310874,
+              "rho_artefact": 0.023124691096110317,
+              "williams_t": -0.7423068234213019,
+              "williams_p": 0.4623490532859851,
+              "D": -0.1704317547228599,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.20841027843865426,
+              "ci95": [
+                -0.11115943646071481,
+                0.4889187415957213
+              ],
+              "p": 0.19951144611451188,
+              "rho_artefact": 0.048699457094238716,
+              "williams_t": -0.7424881971030237,
+              "williams_p": 0.4622404508340505,
+              "D": -0.25710973553289296,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": -0.006256370931686697,
+              "ci95": [
+                -0.3179689815286397,
+                0.30667684572426634
+              ],
+              "p": 0.9697278438344278,
+              "rho_artefact": -0.2274532047646058,
+              "williams_t": 1.0327494975456992,
+              "williams_p": 0.3080831853930579,
+              "D": -0.2211968338329191,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.18305978842974194,
+              "ci95": [
+                -0.46860109869371147,
+                0.13711374416444858
+              ],
+              "p": 0.26142025634187105,
+              "rho_artefact": 0.2438214083137509,
+              "williams_t": 0.27040824884836134,
+              "williams_p": 0.7882721002201261,
+              "D": 0.060761619884008966,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.032744382928178425,
+              "ci95": [
+                -0.28247852291219044,
+                0.3415848785668147
+              ],
+              "p": 0.8425068718125597,
+              "rho_artefact": 0.24592820679037355,
+              "williams_t": 0.9988643701901003,
+              "williams_p": 0.3240178604440245,
+              "D": 0.27867258971855197,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.5334978121747384,
+              "ci95": [
+                -0.7250217616181122,
+                -0.2653847953858535
+              ],
+              "p": 0.00030712907543638073,
+              "rho_artefact": -0.059881695162466574,
+              "williams_t": -2.4944797138721153,
+              "williams_p": 0.01695904722471009,
+              "D": -0.5933795073372049,
+              "p_holm_within_cohort_unplanned": 0.003992677980672949
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.41608929274243606,
+              "ci95": [
+                -0.6446458332822276,
+                -0.11925337278628816
+              ],
+              "p": 0.007213772080144488,
+              "rho_artefact": -0.18953083218539826,
+              "williams_t": -1.1296676441044993,
+              "williams_p": 0.26551665639580024,
+              "D": -0.2265584605570378,
+              "p_holm_within_cohort_unplanned": 0.07935149288158937
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.3308563952445225,
+              "ci95": [
+                0.020657106280306637,
+                0.5829496728491549
+              ],
+              "p": 0.03704051828437622,
+              "rho_artefact": -0.21886394943683657,
+              "williams_t": -0.5126904147695347,
+              "williams_p": 0.6110596647408311,
+              "D": -0.11199244580768591,
+              "p_holm_within_cohort_unplanned": 0.37040518284376217
+            },
+            "rel_theta": {
+              "rho_cognition": -0.5995553390248849,
+              "ci95": [
+                -0.7680610353267139,
+                -0.353399509566504
+              ],
+              "p": 2.6668494308512927e-05,
+              "rho_artefact": -0.3762255894984199,
+              "williams_t": -1.2942731401339,
+              "williams_p": 0.20318275932172347,
+              "D": -0.223329749526465,
+              "p_holm_within_cohort_unplanned": 0.0004000274146276939
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.42080188383383643,
+              "ci95": [
+                -0.6479723608765924,
+                -0.12488115684858953
+              ],
+              "p": 0.006499347607849802,
+              "rho_artefact": -0.2746130783566972,
+              "williams_t": -0.7412327150277199,
+              "williams_p": 0.46299250812599957,
+              "D": -0.14618880547713925,
+              "p_holm_within_cohort_unplanned": 0.07799217129419762
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.23221698860728027,
+              "ci95": [
+                -0.08638219344424602,
+                0.507725953256266
+              ],
+              "p": 0.15136568215039278,
+              "rho_artefact": 0.004942873348999271,
+              "williams_t": -1.0622704680921338,
+              "williams_p": 0.2946467552738046,
+              "D": -0.23715986195627953,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.10920211080762235,
+              "ci95": [
+                -0.21030481258231762,
+                0.4076327138063541
+              ],
+              "p": 0.5060269088205614,
+              "rho_artefact": 0.23280123166680172,
+              "williams_t": 0.5786770755682811,
+              "williams_p": 0.5661342858444476,
+              "D": 0.12359912085917937,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        }
+      },
+      "pooled": {
+        "pdr_frequency": {
+          "rho": 0.32247546471742533,
+          "ci95": [
+            -0.24446002058462257,
+            0.7251049993641565
+          ],
+          "p": 0.2616580373948294,
+          "fixed_rho": 0.3408817398592482,
+          "fixed_ci95": [
+            0.11673826166555336,
+            0.5319829754591654
+          ],
+          "fixed_p": 0.003427768027100642,
+          "Q": 5.987950745682957,
+          "I2": 0.8329979583213915,
+          "tau2": 0.1478944836482219,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "pdr_prominence": {
+          "rho": 0.06525765635806645,
+          "ci95": [
+            -0.17077651322190193,
+            0.29420858246155746
+          ],
+          "p": 0.5901662515388217,
+          "fixed_rho": 0.06525765635806645,
+          "fixed_ci95": [
+            -0.17077651322190193,
+            0.29420858246155746
+          ],
+          "fixed_p": 0.5901662515388217,
+          "Q": 0.012508317385829672,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "pdr_variability": {
+          "rho": -0.0037856999732331057,
+          "ci95": [
+            -0.2370089385825344,
+            0.22985010482468113
+          ],
+          "p": 0.9751096395352251,
+          "fixed_rho": -0.0037856999732331057,
+          "fixed_ci95": [
+            -0.2370089385825344,
+            0.22985010482468113
+          ],
+          "fixed_p": 0.9751096395352251,
+          "Q": 0.03042599676571159,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "posterior_maximality": {
+          "rho": -0.05546213910164153,
+          "ci95": [
+            -0.3334784733505916,
+            0.2314288569602839
+          ],
+          "p": 0.708654660365365,
+          "fixed_rho": -0.05954765343251196,
+          "fixed_ci95": [
+            -0.2889636372143099,
+            0.17633616917582345
+          ],
+          "fixed_p": 0.623178023378064,
+          "Q": 1.4937487028563174,
+          "I2": 0.3305433517111551,
+          "tau2": 0.014639821679096403,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "ap_gradient_alpha": {
+          "rho": 0.1496212952374862,
+          "ci95": [
+            -0.08684456642515742,
+            0.37012674798622225
+          ],
+          "p": 0.21407008775024805,
+          "fixed_rho": 0.1496212952374862,
+          "fixed_ci95": [
+            -0.08684456642515742,
+            0.37012674798622225
+          ],
+          "fixed_p": 0.21407008775024805,
+          "Q": 0.2963146763933926,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "ap_gradient_freq": {
+          "rho": 0.005940914189649713,
+          "ci95": [
+            -0.22780769518687458,
+            0.2390420946204505
+          ],
+          "p": 0.9609484511859467,
+          "fixed_rho": 0.005940914189649713,
+          "fixed_ci95": [
+            -0.22780769518687458,
+            0.2390420946204505
+          ],
+          "fixed_p": 0.9609484511859467,
+          "Q": 0.011943027726285055,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_alpha": {
+          "rho": -0.14389885574235675,
+          "ci95": [
+            -0.36506863110305177,
+            0.09264586833529477
+          ],
+          "p": 0.23237989053707464,
+          "fixed_rho": -0.14389885574235675,
+          "fixed_ci95": [
+            -0.36506863110305177,
+            0.09264586833529477
+          ],
+          "fixed_p": 0.23237989053707464,
+          "Q": 0.12999877452842884,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_freq": {
+          "rho": 0.13779358341389358,
+          "ci95": [
+            -0.09881762225318862,
+            0.3596576894610368
+          ],
+          "p": 0.2530739719247882,
+          "fixed_rho": 0.13779358341389358,
+          "fixed_ci95": [
+            -0.09881762225318862,
+            0.3596576894610368
+          ],
+          "fixed_p": 0.2530739719247882,
+          "Q": 0.9005969303212078,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "theta_alpha_ratio": {
+          "rho": -0.324377193176311,
+          "ci95": [
+            -0.6922646535064351,
+            0.17733397805210177
+          ],
+          "p": 0.20093512051997586,
+          "fixed_rho": -0.33971403889907203,
+          "fixed_ci95": [
+            -0.5310354234087103,
+            -0.11543542480812724
+          ],
+          "fixed_p": 0.003549638880027026,
+          "Q": 4.672202483906127,
+          "I2": 0.7859681802223681,
+          "tau2": 0.10888208763469913,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "slowing_ratio": {
+          "rho": -0.3225943988442786,
+          "ci95": [
+            -0.5170882318580464,
+            -0.09642273934149115
+          ],
+          "p": 0.0058306250973625155,
+          "fixed_rho": -0.3225943988442786,
+          "fixed_ci95": [
+            -0.5170882318580464,
+            -0.09642273934149115
+          ],
+          "fixed_p": 0.0058306250973625155,
+          "Q": 0.9434952876276874,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.08745937646043773,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "rel_alpha": {
+          "rho": 0.2724504646604715,
+          "ci95": [
+            0.0416678039445252,
+            0.4756334144486748
+          ],
+          "p": 0.021244560934843257,
+          "fixed_rho": 0.2724504646604715,
+          "fixed_ci95": [
+            0.0416678039445252,
+            0.4756334144486748
+          ],
+          "fixed_p": 0.021244560934843257,
+          "Q": 0.33169515385067605,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.27617929215296233,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "rel_theta": {
+          "rho": -0.28777210350180144,
+          "ci95": [
+            -0.7928117193991358,
+            0.4515815939211841
+          ],
+          "p": 0.45841819974482934,
+          "fixed_rho": -0.31521617742663294,
+          "fixed_ci95": [
+            -0.5110452537818749,
+            -0.08827923384525808
+          ],
+          "fixed_p": 0.007156685860622805,
+          "Q": 10.760655741631624,
+          "I2": 0.9070688604848564,
+          "tau2": 0.2894068555560705,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "aperiodic_exponent": {
+          "rho": -0.312553376038208,
+          "ci95": [
+            -0.5272566644619615,
+            -0.06033421971878333
+          ],
+          "p": 0.01594178885640187,
+          "fixed_rho": -0.3143748408878302,
+          "fixed_ci95": [
+            -0.5103549429176516,
+            -0.0873525550035195
+          ],
+          "fixed_p": 0.007323437487429568,
+          "Q": 1.2198764894011376,
+          "I2": 0.18024487832295175,
+          "tau2": 0.006519414790635127,
+          "p_holm": 0.2231850439896262,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "spectral_edge": {
+          "rho": 0.22762248005747623,
+          "ci95": [
+            -0.006136251624170087,
+            0.4377932289227557
+          ],
+          "p": 0.05620707868424082,
+          "fixed_rho": 0.22762248005747623,
+          "fixed_ci95": [
+            -0.006136251624170087,
+            0.4377932289227557
+          ],
+          "fixed_p": 0.05620707868424082,
+          "Q": 0.001888999624680675,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.6744849442108898,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "spectral_entropy": {
+          "rho": 0.17160554087912785,
+          "ci95": [
+            -0.06440718919846203,
+            0.3894379856619335
+          ],
+          "p": 0.15316418872030466,
+          "fixed_rho": 0.17160554087912785,
+          "fixed_ci95": [
+            -0.06440718919846203,
+            0.3894379856619335
+          ],
+          "fixed_p": 0.15316418872030466,
+          "Q": 0.3255358101697614,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        }
+      }
+    },
+    "age_adjusted": {
+      "cohorts": {
+        "ds004504": {
+          "n": 58,
+          "rho_artefact_cognition": 0.116616301959487,
+          "cognition_range": [
+            4.0,
+            27.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": -0.008203262487836333,
+              "ci95": [
+                -0.27788563160020474,
+                0.2626777138489104
+              ],
+              "p": 0.9537429519443137,
+              "rho_artefact": 0.23701282217422337,
+              "williams_t": 1.1419751665524116,
+              "williams_p": 0.2585974671678748,
+              "D": 0.2452160846620597,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_prominence": {
+              "rho_cognition": -0.027021790178704593,
+              "ci95": [
+                -0.29516445687939846,
+                0.2450666980007303
+              ],
+              "p": 0.8484320199278261,
+              "rho_artefact": -0.2681700363126656,
+              "williams_t": 1.3656305293779047,
+              "williams_p": 0.177822878037162,
+              "D": 0.2951918264913702,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.06181020109969564,
+              "ci95": [
+                -0.21203077407774892,
+                0.3266513034649471
+              ],
+              "p": 0.6616603175616748,
+              "rho_artefact": 0.13249016687784443,
+              "williams_t": 0.3903636852400446,
+              "williams_p": 0.697832220040774,
+              "D": 0.19430036797754008,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": 0.1896385501210756,
+              "ci95": [
+                -0.08501791843435301,
+                0.4375107121388914
+              ],
+              "p": 0.1746611992738637,
+              "rho_artefact": -0.014810806275672335,
+              "williams_t": -0.8648660872083659,
+              "williams_p": 0.3910100763998665,
+              "D": 0.17482774384540328,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": -0.00804619794325347,
+              "ci95": [
+                -0.27774067975226624,
+                0.2628239446245498
+              ],
+              "p": 0.9546276908622441,
+              "rho_artefact": 0.10379587862814864,
+              "williams_t": 0.4685805970261195,
+              "williams_p": 0.6412910413824928,
+              "D": -0.09574968068489517,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.0520719859228772,
+              "ci95": [
+                -0.22134193084977752,
+                0.3178961369128389
+              ],
+              "p": 0.712472205026995,
+              "rho_artefact": -0.20531643326090368,
+              "williams_t": 0.7606521885270026,
+              "williams_p": 0.4502357577354126,
+              "D": -0.25738841918378086,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.04669915305511911,
+              "ci95": [
+                -0.31304619413382995,
+                0.2264578930480012
+              ],
+              "p": 0.7410575215962973,
+              "rho_artefact": 0.06059711856951913,
+              "williams_t": 0.0678630321427108,
+              "williams_p": 0.9461500430541814,
+              "D": 0.01389796551440002,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.22199998805817048,
+              "ci95": [
+                -0.0513817738017772,
+                0.4644298195857729
+              ],
+              "p": 0.11040938961673159,
+              "rho_artefact": 0.1679990583602524,
+              "williams_t": -0.3045671014601289,
+              "williams_p": 0.7618886188009939,
+              "D": 0.38999904641842287,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.007558518890706776,
+              "ci95": [
+                -0.27729053185727265,
+                0.2632779059739767
+              ],
+              "p": 0.9573751067808038,
+              "rho_artefact": -0.1012015101635511,
+              "williams_t": 0.5152815637462954,
+              "williams_p": 0.608498941722388,
+              "D": -0.10876002905425787,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.18400329135933255,
+              "ci95": [
+                -0.4327772912164298,
+                0.09081184332149632
+              ],
+              "p": 0.18814406427408237,
+              "rho_artefact": -0.29938553922167493,
+              "williams_t": 0.6633807937136533,
+              "williams_p": 0.5099619741373946,
+              "D": 0.11538224786234239,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.08798001899520111,
+              "ci95": [
+                -0.1867598253582593,
+                0.3499562872027163
+              ],
+              "p": 0.5328079866057136,
+              "rho_artefact": -0.18234970194011316,
+              "williams_t": 0.46749141488702456,
+              "williams_p": 0.6420648378088463,
+              "D": 0.09436968294491205,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_theta": {
+              "rho_cognition": 0.07830761707286682,
+              "ci95": [
+                -0.1961425545791838,
+                0.3413803457141417
+              ],
+              "p": 0.5789942070762353,
+              "rho_artefact": -0.42595194639212747,
+              "williams_t": 1.8421660792721435,
+              "williams_p": 0.07104831924654009,
+              "D": 0.5042595634649942,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.13715296139499053,
+              "ci95": [
+                -0.3928863170791909,
+                0.13827161074632888
+              ],
+              "p": 0.3290800640342997,
+              "rho_artefact": -0.4977297505751932,
+              "williams_t": 2.236350543144162,
+              "williams_p": 0.029561208877175504,
+              "D": 0.36057678918020264,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.2047003273404253,
+              "ci95": [
+                -0.06944035444533606,
+                0.45009501419317777
+              ],
+              "p": 0.1420523398723539,
+              "rho_artefact": 0.18724408738576134,
+              "williams_t": -0.09840554667544589,
+              "williams_p": 0.9219815065063557,
+              "D": -0.39194441472618663,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.2877554940780864,
+              "ci95": [
+                0.018929277990256337,
+                0.5177810734038995
+              ],
+              "p": 0.03627190107221142,
+              "rho_artefact": 0.3066868960687873,
+              "williams_t": 0.11108193685940733,
+              "williams_p": 0.911970973115966,
+              "D": 0.01893140199070087,
+              "p_holm_within_cohort_unplanned": 0.5440785160831713
+            }
+          }
+        },
+        "P-ADIC": {
+          "n": 42,
+          "rho_artefact_cognition": 0.034191677620056746,
+          "cognition_range": [
+            3.0,
+            30.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": 0.5568262717662417,
+              "ci95": [
+                0.29210647749023183,
+                0.7422965914511147
+              ],
+              "p": 0.00016895298988434015,
+              "rho_artefact": 0.11876528512976167,
+              "williams_t": -2.2758303286633432,
+              "williams_p": 0.028579593102850298,
+              "D": -0.43806098663647997,
+              "p_holm_within_cohort_unplanned": 0.0023653418583807623
+            },
+            "pdr_prominence": {
+              "rho_cognition": 0.0546964691690484,
+              "ci95": [
+                -0.26604484848077664,
+                0.364533949172266
+              ],
+              "p": 0.7430498374976474,
+              "rho_artefact": -0.3937536118710474,
+              "williams_t": 1.5609943174381702,
+              "williams_p": 0.1268157344950278,
+              "D": 0.339057142701999,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.02879113215750703,
+              "ci95": [
+                -0.2899892917392952,
+                0.3418207858755517
+              ],
+              "p": 0.8630979833223311,
+              "rho_artefact": 0.005007148948962194,
+              "williams_t": -0.10552926781982237,
+              "williams_p": 0.9165109491057817,
+              "D": 0.03379828110646922,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": -0.18300806730177982,
+              "ci95": [
+                -0.4718495072669979,
+                0.1413084476195484
+              ],
+              "p": 0.26776304777582205,
+              "rho_artefact": 0.05866045236241563,
+              "williams_t": -0.5411713118453061,
+              "williams_p": 0.591548233684676,
+              "D": -0.12434761493936419,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.18849378120911228,
+              "ci95": [
+                -0.13573571674515647,
+                0.4762544206504661
+              ],
+              "p": 0.253351029762685,
+              "rho_artefact": -0.02172851391222356,
+              "williams_t": -0.7259569464258369,
+              "williams_p": 0.4723130170829448,
+              "D": -0.16676526729688873,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.0166510256754226,
+              "ci95": [
+                -0.30107477860150417,
+                0.33104928421641727
+              ],
+              "p": 0.920577973123633,
+              "rho_artefact": -0.1810734766533761,
+              "williams_t": 0.7148945279861907,
+              "williams_p": 0.47904351071007834,
+              "D": -0.19772450232879868,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.1901893329696494,
+              "ci95": [
+                -0.4776129975293708,
+                0.1340091087245661
+              ],
+              "p": 0.24900182350719946,
+              "rho_artefact": 0.23852902514333202,
+              "williams_t": 0.2150960488262091,
+              "williams_p": 0.8308427037361883,
+              "D": 0.048339692173682614,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.06471924601822064,
+              "ci95": [
+                -0.25667331871567584,
+                0.3732238610309649
+              ],
+              "p": 0.6979842628950326,
+              "rho_artefact": 0.3458109993366733,
+              "williams_t": 1.3173667678803562,
+              "williams_p": 0.1956040508802772,
+              "D": 0.41053024535489396,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.5289960086310377,
+              "ci95": [
+                -0.7240489512417612,
+                -0.2556011215634756
+              ],
+              "p": 0.0004233443032310535,
+              "rho_artefact": -0.03670755831449036,
+              "williams_t": -2.51442525652615,
+              "williams_p": 0.016275667869415367,
+              "D": -0.565703566945528,
+              "p_holm_within_cohort_unplanned": 0.005503475942003696
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.4133156281551957,
+              "ci95": [
+                -0.6451565388012883,
+                -0.11178062876734594
+              ],
+              "p": 0.008486266560475703,
+              "rho_artefact": -0.18206428028822824,
+              "williams_t": -1.119849930831991,
+              "williams_p": 0.2698060620767768,
+              "D": -0.23125134786696744,
+              "p_holm_within_cohort_unplanned": 0.09651648209384009
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.3286589003464506,
+              "ci95": [
+                0.013969434557229848,
+                0.5841093836103621
+              ],
+              "p": 0.04098851682199596,
+              "rho_artefact": -0.23920612963536644,
+              "williams_t": -0.410688731217529,
+              "williams_p": 0.6836074797164953,
+              "D": -0.08945277071108418,
+              "p_holm_within_cohort_unplanned": 0.4098851682199596
+            },
+            "rel_theta": {
+              "rho_cognition": -0.5939422932578273,
+              "ci95": [
+                -0.7662120003239392,
+                -0.3420228079742818
+              ],
+              "p": 4.243573898176366e-05,
+              "rho_artefact": -0.35627721422652725,
+              "williams_t": -1.3271043382877654,
+              "williams_p": 0.19239333462887265,
+              "D": -0.23766507903130007,
+              "p_holm_within_cohort_unplanned": 0.000636536084726455
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.41582914297306733,
+              "ci95": [
+                -0.6469249232679466,
+                -0.11477685267958489
+              ],
+              "p": 0.008043040174486675,
+              "rho_artefact": -0.26317252863903634,
+              "williams_t": -0.7502808699814101,
+              "williams_p": 0.45770621727617566,
+              "D": -0.152656614334031,
+              "p_holm_within_cohort_unplanned": 0.09651648209384009
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.2255027014782602,
+              "ci95": [
+                -0.09759589714684277,
+                0.505599143969767
+              ],
+              "p": 0.16950764416343855,
+              "rho_artefact": -0.018097064254814832,
+              "williams_t": -0.9090820364616035,
+              "williams_p": 0.36903683356551165,
+              "D": -0.20740563722344538,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.11195637033880056,
+              "ci95": [
+                -0.21167663587127034,
+                0.4134631837014775
+              ],
+              "p": 0.5008515978420958,
+              "rho_artefact": 0.2475345569628174,
+              "williams_t": 0.6196285375815029,
+              "williams_p": 0.5392001998443736,
+              "D": 0.13557818662401683,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        }
+      },
+      "pooled": {
+        "pdr_frequency": {
+          "rho": 0.2947922499755843,
+          "ci95": [
+            -0.3093000969259722,
+            0.7293720751934235
+          ],
+          "p": 0.3396231066497195,
+          "fixed_rho": 0.25200850164727717,
+          "fixed_ci95": [
+            0.045985950163131076,
+            0.4374672544086865
+          ],
+          "fixed_p": 0.017015044909964555,
+          "Q": 8.456806901086749,
+          "I2": 0.8817520594124605,
+          "tau2": 0.1785709021049721,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "pdr_prominence": {
+          "rho": 0.007121183655833986,
+          "ci95": [
+            -0.20161619006187034,
+            0.21523980715401994
+          ],
+          "p": 0.9473919364969162,
+          "fixed_rho": 0.007121183655833986,
+          "fixed_ci95": [
+            -0.20161619006187034,
+            0.21523980715401994
+          ],
+          "fixed_p": 0.9473919364969162,
+          "Q": 0.13963713326650917,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "pdr_variability": {
+          "rho": 0.04803429835114512,
+          "ci95": [
+            -0.1620260448589121,
+            0.2539300153044067
+          ],
+          "p": 0.6560282287054124,
+          "fixed_rho": 0.04803429835114512,
+          "fixed_ci95": [
+            -0.1620260448589121,
+            0.2539300153044067
+          ],
+          "fixed_p": 0.6560282287054124,
+          "Q": 0.022861561966443476,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "posterior_maximality": {
+          "rho": 0.013902526744080195,
+          "ci95": [
+            -0.3408383420600737,
+            0.3651778899847979
+          ],
+          "p": 0.9411207250693098,
+          "fixed_rho": 0.0344967928041694,
+          "fixed_ci95": [
+            -0.17520109077976265,
+            0.24120056266901657
+          ],
+          "fixed_p": 0.7491532240145715,
+          "Q": 2.9684014260797946,
+          "I2": 0.6631183399879156,
+          "tau2": 0.04713803415085823,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "ap_gradient_alpha": {
+          "rho": 0.07483775255821365,
+          "ci95": [
+            -0.1357174183875164,
+            0.27892490150850907
+          ],
+          "p": 0.4872393587167525,
+          "fixed_rho": 0.07483775255821365,
+          "fixed_ci95": [
+            -0.1357174183875164,
+            0.27892490150850907
+          ],
+          "fixed_p": 0.4872393587167525,
+          "Q": 0.8253503665587922,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "ap_gradient_freq": {
+          "rho": 0.037291613006563695,
+          "ci95": [
+            -0.17248723870004437,
+            0.2438343994023686
+          ],
+          "p": 0.7295795553138567,
+          "fixed_rho": 0.037291613006563695,
+          "fixed_ci95": [
+            -0.17248723870004437,
+            0.2438343994023686
+          ],
+          "fixed_p": 0.7295795553138567,
+          "Q": 0.02626336649034066,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_alpha": {
+          "rho": -0.10720331641935718,
+          "ci95": [
+            -0.3087424956791785,
+            0.10354861347342827
+          ],
+          "p": 0.3187055770201713,
+          "fixed_rho": -0.10720331641935718,
+          "fixed_ci95": [
+            -0.3087424956791785,
+            0.10354861347342827
+          ],
+          "fixed_p": 0.3187055770201713,
+          "Q": 0.44384360865518385,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_freq": {
+          "rho": 0.15723403099108638,
+          "ci95": [
+            -0.0529390809280686,
+            0.35406806799446544
+          ],
+          "p": 0.14182324454494666,
+          "fixed_rho": 0.15723403099108638,
+          "fixed_ci95": [
+            -0.0529390809280686,
+            0.35406806799446544
+          ],
+          "fixed_p": 0.14182324454494666,
+          "Q": 0.540864606425283,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "theta_alpha_ratio": {
+          "rho": -0.2833883578774531,
+          "ci95": [
+            -0.6966564574108912,
+            0.2710988477790203
+          ],
+          "p": 0.31590298384149407,
+          "fixed_rho": -0.2451573663710308,
+          "fixed_ci95": [
+            -0.431543541409477,
+            -0.03869666156378817
+          ],
+          "fixed_p": 0.020410107383233206,
+          "Q": 7.052620152130059,
+          "I2": 0.8582087254907701,
+          "tau2": 0.1449443246957461,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "slowing_ratio": {
+          "rho": -0.2888311604450122,
+          "ci95": [
+            -0.4958732941295415,
+            -0.050718672812334546
+          ],
+          "p": 0.018099306223301654,
+          "fixed_rho": -0.28394885586164165,
+          "fixed_ci95": [
+            -0.4648730966204713,
+            -0.0802610582589762
+          ],
+          "fixed_p": 0.0068250947382793295,
+          "Q": 1.3415301210209867,
+          "I2": 0.2545825216067913,
+          "tau2": 0.00817874763497626,
+          "p_holm": 0.2714895933495248,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "rel_alpha": {
+          "rho": 0.19657843091127977,
+          "ci95": [
+            -0.046957627840024004,
+            0.4180560715389848
+          ],
+          "p": 0.11277587739838242,
+          "fixed_rho": 0.19151062833195667,
+          "fixed_ci95": [
+            -0.017631289013912463,
+            0.3845963761556113
+          ],
+          "fixed_p": 0.07239584424124941,
+          "Q": 1.3376766591591727,
+          "I2": 0.2524351881652978,
+          "tau2": 0.008086467364074923,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "rel_theta": {
+          "rho": -0.2889814686112674,
+          "ci95": [
+            -0.7795980667325011,
+            0.4214351619859981
+          ],
+          "p": 0.4350470143139744,
+          "fixed_rho": -0.23532052083626126,
+          "fixed_ci95": [
+            -0.42301008532207535,
+            -0.028268999028437474
+          ],
+          "fixed_p": 0.02628360607210694,
+          "Q": 12.129811099458188,
+          "I2": 0.9175584853052932,
+          "tau2": 0.26652968685544604,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "aperiodic_exponent": {
+          "rho": -0.2704712098611604,
+          "ci95": [
+            -0.5188853138140997,
+            0.020066158934420587
+          ],
+          "p": 0.06758626169497946,
+          "fixed_rho": -0.2591761009373292,
+          "fixed_ci95": [
+            -0.4436474117022917,
+            -0.053635497709485606
+          ],
+          "fixed_p": 0.013993281254166542,
+          "Q": 1.9373895075279919,
+          "I2": 0.48384153206447994,
+          "tau2": 0.02244801189080191,
+          "p_holm": 0.8110351403397535,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "spectral_edge": {
+          "rho": 0.21341071552748933,
+          "ci95": [
+            0.005204099550340115,
+            0.4038829305275001
+          ],
+          "p": 0.044620035689550995,
+          "fixed_rho": 0.21341071552748933,
+          "fixed_ci95": [
+            0.005204099550340115,
+            0.4038829305275001
+          ],
+          "fixed_p": 0.044620035689550995,
+          "Q": 0.009934022202062468,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.5887990892589016,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "spectral_entropy": {
+          "rho": 0.21595736707397548,
+          "ci95": [
+            0.007873681410995018,
+            0.40611473152444294
+          ],
+          "p": 0.042057077804207255,
+          "fixed_rho": 0.21595736707397548,
+          "fixed_ci95": [
+            0.007873681410995018,
+            0.40611473152444294
+          ],
+          "fixed_p": 0.042057077804207255,
+          "Q": 0.7045014496260806,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.5887990892589016,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "nominal"
+        }
+      }
+    },
+    "padic_without_mmse30": {
+      "cohorts": {
+        "ds004504": {
+          "n": 58,
+          "rho_artefact_cognition": 0.11007933915090856,
+          "cognition_range": [
+            4.0,
+            27.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": -0.0030008762294284315,
+              "ci95": [
+                -0.2706899867063849,
+                0.2651190005333894
+              ],
+              "p": 0.982911647638377,
+              "rho_artefact": 0.23688835067482192,
+              "williams_t": 1.1818137343453472,
+              "williams_p": 0.24245793299893936,
+              "D": 0.23988922690425035,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_prominence": {
+              "rho_cognition": -0.017132800942848803,
+              "ci95": [
+                -0.28373718236986584,
+                0.25193029028843866
+              ],
+              "p": 0.9026640283168635,
+              "rho_artefact": -0.268203366908267,
+              "williams_t": 1.4302648971288474,
+              "williams_p": 0.15840205649728123,
+              "D": 0.2853361678511158,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.08830990717583798,
+              "ci95": [
+                -0.18394883806969597,
+                0.3479837556131202
+              ],
+              "p": 0.5274162600818363,
+              "rho_artefact": 0.13126768199991834,
+              "williams_t": 0.23885074897659828,
+              "williams_p": 0.8121254828764228,
+              "D": 0.21957758917575632,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": 0.20003950585749583,
+              "ci95": [
+                -0.07171032175219615,
+                0.4441437195424268
+              ],
+              "p": 0.14781569515068194,
+              "rho_artefact": -0.015122763707561795,
+              "williams_t": -0.9277305187381135,
+              "williams_p": 0.3576756479848524,
+              "D": 0.18491674214993403,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.006353802646896929,
+              "ci95": [
+                -0.2619989118771817,
+                0.2737944754634548
+              ],
+              "p": 0.9638278163424031,
+              "rho_artefact": 0.10341756592016521,
+              "williams_t": 0.5372502157486644,
+              "williams_p": 0.5933018202938054,
+              "D": -0.10977136856706214,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.03415627310158161,
+              "ci95": [
+                -0.23590919313047623,
+                0.29932398349191397
+              ],
+              "p": 0.8073206217708515,
+              "rho_artefact": -0.2047325606831459,
+              "williams_t": 0.8566527835721574,
+              "williams_p": 0.3954225121111943,
+              "D": -0.23888883378472753,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": 0.005355927277392039,
+              "ci95": [
+                -0.26292807835540555,
+                0.27287112054460405
+              ],
+              "p": 0.969505812621669,
+              "rho_artefact": 0.058813536326075076,
+              "williams_t": 0.29491123692035487,
+              "williams_p": 0.7691925578801517,
+              "D": 0.06416946360346712,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.21185541148646714,
+              "ci95": [
+                -0.05942408343498984,
+                0.45399455270275196
+              ],
+              "p": 0.12469482780025937,
+              "rho_artefact": 0.16800740608609455,
+              "williams_t": -0.2482753935609614,
+              "williams_p": 0.804863088446564,
+              "D": 0.3798628175725617,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.034940653834557224,
+              "ci95": [
+                -0.30003877299212073,
+                0.23516744316274485
+              ],
+              "p": 0.802982369992873,
+              "rho_artefact": -0.10023219032915277,
+              "williams_t": 0.361275150466727,
+              "williams_p": 0.7193034534213798,
+              "D": -0.13517284416371,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.21533492079637184,
+              "ci95": [
+                -0.4568841553304859,
+                0.055790338752959336
+              ],
+              "p": 0.1184330485927665,
+              "rho_artefact": -0.29562760770477603,
+              "williams_t": 0.46586893001342644,
+              "williams_p": 0.643183005222338,
+              "D": 0.08029268690840419,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.12031427802341424,
+              "ci95": [
+                -0.15250825435740198,
+                0.37609823471323556
+              ],
+              "p": 0.38818211850612183,
+              "rho_artefact": -0.181540945164929,
+              "williams_t": 0.30781120855988076,
+              "williams_p": 0.7594101401779754,
+              "D": 0.06122666714151476,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_theta": {
+              "rho_cognition": 0.06945566493322033,
+              "ci95": [
+                -0.20221378955384137,
+                0.331199555768509
+              ],
+              "p": 0.6195157285076094,
+              "rho_artefact": -0.4257706886703239,
+              "williams_t": 1.9105799487217328,
+              "williams_p": 0.061374174661622094,
+              "D": 0.4952263536035443,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.15938353479392084,
+              "ci95": [
+                -0.40979217391895284,
+                0.11336382472213452
+              ],
+              "p": 0.2512259929900492,
+              "rho_artefact": -0.49474411699106907,
+              "williams_t": 2.090384742184545,
+              "williams_p": 0.041305668635931214,
+              "D": 0.33536058219714826,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.22095420668934915,
+              "ci95": [
+                -0.049906763158683705,
+                0.46154002283872086
+              ],
+              "p": 0.10882517288610775,
+              "rho_artefact": 0.18602834064140283,
+              "williams_t": -0.19853242676207558,
+              "williams_p": 0.843374089494104,
+              "D": -0.406982547330752,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.25401757775869693,
+              "ci95": [
+                -0.014903374935601631,
+                0.48866891560097486
+              ],
+              "p": 0.06379357036935691,
+              "rho_artefact": 0.30627721860467644,
+              "williams_t": 0.3061479921764273,
+              "williams_p": 0.760669222970527,
+              "D": 0.052259640845979505,
+              "p_holm_within_cohort_unplanned": 0.9569035555403537
+            }
+          }
+        },
+        "P-ADIC": {
+          "n": 41,
+          "rho_artefact_cognition": 0.13497633484133026,
+          "cognition_range": [
+            3.0,
+            29.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": 0.5922359701549371,
+              "ci95": [
+                0.33969641371781506,
+                0.7651229116291963
+              ],
+              "p": 4.541666999910399e-05,
+              "rho_artefact": 0.10853658536585366,
+              "williams_t": -2.7352754383701368,
+              "williams_p": 0.0094189292889304,
+              "D": -0.4836993847890835,
+              "p_holm_within_cohort_unplanned": 0.0006358333799874558
+            },
+            "pdr_prominence": {
+              "rho_cognition": 0.021491377586386567,
+              "ci95": [
+                -0.2966651812070461,
+                0.3353538072400741
+              ],
+              "p": 0.8975970402297754,
+              "rho_artefact": -0.2662020905923345,
+              "williams_t": 1.0324682883858036,
+              "williams_p": 0.30837941041981387,
+              "D": 0.24471071300594796,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": -0.009435238940364835,
+              "ci95": [
+                -0.3246079027004205,
+                0.30762328520928195
+              ],
+              "p": 0.9549480336594961,
+              "rho_artefact": -0.010104529616724738,
+              "williams_t": 0.0031369505482559358,
+              "williams_p": 0.9975134904484588,
+              "D": -0.019539768557089575,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": -0.14726743477373924,
+              "ci95": [
+                -0.4427931241577218,
+                0.17711969902164418
+              ],
+              "p": 0.3744284061987857,
+              "rho_artefact": -0.022496414501435035,
+              "williams_t": -0.5905260926382854,
+              "williams_p": 0.5583339438525656,
+              "D": -0.16976384927517427,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.19062677192477842,
+              "ci95": [
+                -0.13356333785734875,
+                0.47796327670958294
+              ],
+              "p": 0.24788781696725382,
+              "rho_artefact": 0.06219512195121951,
+              "williams_t": -0.6120004656127788,
+              "williams_p": 0.5441821686594881,
+              "D": -0.25282189387599796,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": -0.015725398233941392,
+              "ci95": [
+                -0.33022463101738164,
+                0.3019164874236827
+              ],
+              "p": 0.9249803589177547,
+              "rho_artefact": -0.22979094076655052,
+              "williams_t": 1.0284063694882735,
+              "williams_p": 0.31026056920514433,
+              "D": -0.21406554253260912,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.14301376060534476,
+              "ci95": [
+                -0.43929314356851856,
+                0.18132533703696008
+              ],
+              "p": 0.3885817128148086,
+              "rho_artefact": 0.20418118466898955,
+              "williams_t": 0.2567696265962836,
+              "williams_p": 0.7987417938244126,
+              "D": 0.06116742406364478,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.06779393905299178,
+              "ci95": [
+                -0.25378624442163683,
+                0.37587886374167767
+              ],
+              "p": 0.6843506023382813,
+              "rho_artefact": 0.2259581881533101,
+              "williams_t": 0.7588095915829528,
+              "williams_p": 0.45264769084276035,
+              "D": 0.29375212720630184,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.5300332838073467,
+              "ci95": [
+                -0.7247340019079666,
+                -0.25694788556906056
+              ],
+              "p": 0.00040975943008671894,
+              "rho_artefact": -0.0951219512195122,
+              "williams_t": -2.355022041996049,
+              "williams_p": 0.023787962603191826,
+              "D": -0.6251552350268589,
+              "p_holm_within_cohort_unplanned": 0.005326872591127347
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.4213533093461074,
+              "ci95": [
+                -0.6508027380370719,
+                -0.12138121446383994
+              ],
+              "p": 0.007137498190406898,
+              "rho_artefact": -0.2069686411149826,
+              "williams_t": -1.1025721837894589,
+              "williams_p": 0.27714715986642857,
+              "D": -0.2143846682311248,
+              "p_holm_within_cohort_unplanned": 0.07851248009447587
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.29782156988614555,
+              "ci95": [
+                -0.02022346747932141,
+                0.5611300851334892
+              ],
+              "p": 0.06593028803021268,
+              "rho_artefact": -0.18362369337979095,
+              "williams_t": -0.49216985030966653,
+              "williams_p": 0.6254307785469231,
+              "D": -0.1141978765063546,
+              "p_holm_within_cohort_unplanned": 0.6593028803021268
+            },
+            "rel_theta": {
+              "rho_cognition": -0.6296274726223089,
+              "ci95": [
+                -0.78876410482716,
+                -0.39139389884517645
+              ],
+              "p": 9.187411252806e-06,
+              "rho_artefact": -0.3782229965156794,
+              "williams_t": -1.5268342084173911,
+              "williams_p": 0.1350836964774802,
+              "D": -0.25140447610662947,
+              "p_holm_within_cohort_unplanned": 0.00013781116879209
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.4268571987279869,
+              "ci95": [
+                -0.6546544504568036,
+                -0.12798785412673186
+              ],
+              "p": 0.006323038181304278,
+              "rho_artefact": -0.295993031358885,
+              "williams_t": -0.6853550150769144,
+              "williams_p": 0.4972797929559085,
+              "D": -0.1308641673691019,
+              "p_holm_within_cohort_unplanned": 0.07587645817565133
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.20958461312902998,
+              "ci95": [
+                -0.11411754366108455,
+                0.49305646815923904
+              ],
+              "p": 0.20275477138545384,
+              "rho_artefact": 0.041289198606271775,
+              "williams_t": -0.8046590964655261,
+              "williams_p": 0.42602234864065647,
+              "D": -0.25087381173530177,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.10195299855005335,
+              "ci95": [
+                -0.2213214526038081,
+                0.40503890621196337
+              ],
+              "p": 0.5401656328445461,
+              "rho_artefact": 0.24581881533101047,
+              "williams_t": 0.6938775467141692,
+              "williams_p": 0.49197922463838517,
+              "D": 0.1438658167809571,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        }
+      },
+      "pooled": {
+        "pdr_frequency": {
+          "rho": 0.3212229870838688,
+          "ci95": [
+            -0.3250710816221043,
+            0.7629880518691484
+          ],
+          "p": 0.33019651947855944,
+          "fixed_rho": 0.272501271659239,
+          "fixed_ci95": [
+            0.06906844965675789,
+            0.4541758762176751
+          ],
+          "fixed_p": 0.009201248826644871,
+          "Q": 9.84753952505609,
+          "I2": 0.8984517911854429,
+          "tau2": 0.21023685538096254,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "pdr_prominence": {
+          "rho": -0.0011789524076689208,
+          "ci95": [
+            -0.20846312229695144,
+            0.2062065786160927
+          ],
+          "p": 0.9912366776790456,
+          "fixed_rho": -0.0011789524076689208,
+          "fixed_ci95": [
+            -0.20846312229695144,
+            0.2062065786160927
+          ],
+          "fixed_p": 0.9912366776790456,
+          "Q": 0.03139889053453407,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "pdr_variability": {
+          "rho": 0.04803517916845831,
+          "ci95": [
+            -0.16090243556952777,
+            0.2528520557268591
+          ],
+          "p": 0.6542598336278689,
+          "fixed_rho": 0.04803517916845831,
+          "fixed_ci95": [
+            -0.16090243556952777,
+            0.2528520557268591
+          ],
+          "fixed_p": 0.6542598336278689,
+          "Q": 0.2019871363673439,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "posterior_maximality": {
+          "rho": 0.03896368719099471,
+          "ci95": [
+            -0.29527916688549255,
+            0.3647090590918526
+          ],
+          "p": 0.8238837013499627,
+          "fixed_rho": 0.0576818439323107,
+          "fixed_ci95": [
+            -0.15146472046000758,
+            0.26188496418208385
+          ],
+          "fixed_p": 0.5905939843686749,
+          "Q": 2.5941459862391225,
+          "I2": 0.6145166828294981,
+          "tau2": 0.03788038902973667,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "ap_gradient_alpha": {
+          "rho": 0.08324856564837883,
+          "ci95": [
+            -0.1262659554205396,
+            0.2856532168622002
+          ],
+          "p": 0.4369444584682416,
+          "fixed_rho": 0.08324856564837883,
+          "fixed_ci95": [
+            -0.1262659554205396,
+            0.2856532168622002
+          ],
+          "fixed_p": 0.4369444584682416,
+          "Q": 0.7329314615009443,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "ap_gradient_freq": {
+          "rho": 0.013559409396946841,
+          "ci95": [
+            -0.19432202248834765,
+            0.22027526656881155
+          ],
+          "p": 0.8994702778275103,
+          "fixed_rho": 0.013559409396946841,
+          "fixed_ci95": [
+            -0.19432202248834765,
+            0.22027526656881155
+          ],
+          "fixed_p": 0.8994702778275103,
+          "Q": 0.05238653211698939,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_alpha": {
+          "rho": -0.05627539487232395,
+          "ci95": [
+            -0.26057022265391105,
+            0.15284308401568333
+          ],
+          "p": 0.5997014004399089,
+          "fixed_rho": -0.05627539487232395,
+          "fixed_ci95": [
+            -0.26057022265391105,
+            0.15284308401568333
+          ],
+          "fixed_p": 0.5997014004399089,
+          "Q": 0.46939043971778655,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "asymmetry_freq": {
+          "rho": 0.15309376687198947,
+          "ci95": [
+            -0.05601951488010835,
+            0.3493402347822919
+          ],
+          "p": 0.15055853479115971,
+          "fixed_rho": 0.15309376687198947,
+          "fixed_ci95": [
+            -0.05601951488010835,
+            0.3493402347822919
+          ],
+          "fixed_p": 0.15055853479115971,
+          "Q": 0.45602448812670615,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "theta_alpha_ratio": {
+          "rho": -0.2960004875616621,
+          "ci95": [
+            -0.6905814946758964,
+            0.23436760403525417
+          ],
+          "p": 0.2715520575637127,
+          "fixed_rho": -0.258305326842315,
+          "fixed_ci95": [
+            -0.441970389639358,
+            -0.05385441513141482
+          ],
+          "fixed_p": 0.013808497995056096,
+          "Q": 6.486938464886392,
+          "I2": 0.8458440749187046,
+          "tau2": 0.13038163720655974,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        },
+        "slowing_ratio": {
+          "rho": -0.3059989571960727,
+          "ci95": [
+            -0.49249093230008556,
+            -0.09264006145783406
+          ],
+          "p": 0.005506991289002465,
+          "fixed_rho": -0.30406935371015786,
+          "fixed_ci95": [
+            -0.48107543612396014,
+            -0.10324311289009767
+          ],
+          "fixed_p": 0.003441488594170718,
+          "Q": 1.1187082891230284,
+          "I2": 0.10611192415145648,
+          "tau2": 0.0028207681177577337,
+          "p_holm": 0.08260486933503698,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "rel_alpha": {
+          "rho": 0.19527932517310376,
+          "ci95": [
+            -0.012564516532825021,
+            0.3869476144335788
+          ],
+          "p": 0.06533781449338516,
+          "fixed_rho": 0.19527932517310376,
+          "fixed_ci95": [
+            -0.012564516532825021,
+            0.3869476144335788
+          ],
+          "fixed_p": 0.06533781449338516,
+          "Q": 0.7297454917459264,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.7840537739206219,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "rel_theta": {
+          "rho": -0.31898425881166875,
+          "ci95": [
+            -0.8091671703296772,
+            0.4329977104924303
+          ],
+          "p": 0.4146235174500621,
+          "fixed_rho": -0.2591051040763011,
+          "fixed_ci95": [
+            -0.4426598401217293,
+            -0.05470903409679091
+          ],
+          "fixed_p": 0.013504044486841992,
+          "Q": 13.818041289647228,
+          "I2": 0.9276308429654773,
+          "tau2": 0.3045846458495122,
+          "p_holm": 1.0,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "not shown"
+        },
+        "aperiodic_exponent": {
+          "rho": -0.28618500003125974,
+          "ci95": [
+            -0.5244731610309482,
+            -0.006321423557584492
+          ],
+          "p": 0.045176348222731234,
+          "fixed_rho": -0.2754234364343924,
+          "fixed_ci95": [
+            -0.456679879636911,
+            -0.07221197141633015
+          ],
+          "fixed_p": 0.00844059763269941,
+          "Q": 1.8348079666060815,
+          "I2": 0.4549838358017703,
+          "tau2": 0.019836859869255628,
+          "p_holm": 0.587292526895506,
+          "expected_sign": -1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "spectral_edge": {
+          "rho": 0.21626515449867845,
+          "ci95": [
+            0.00934924232059516,
+            0.4054214415186259
+          ],
+          "p": 0.04064803277371146,
+          "fixed_rho": 0.21626515449867845,
+          "fixed_ci95": [
+            0.00934924232059516,
+            0.4054214415186259
+          ],
+          "fixed_p": 0.04064803277371146,
+          "Q": 0.002990879835893645,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.5690724588319604,
+          "expected_sign": 1,
+          "artefact_sign": -1,
+          "association": "nominal"
+        },
+        "spectral_entropy": {
+          "rho": 0.19226892367954246,
+          "ci95": [
+            -0.01569173967385858,
+            0.384284878502374
+          ],
+          "p": 0.06970854079012584,
+          "fixed_rho": 0.19226892367954246,
+          "fixed_ci95": [
+            -0.01569173967385858,
+            0.384284878502374
+          ],
+          "fixed_p": 0.06970854079012584,
+          "Q": 0.5212692845798432,
+          "I2": 0.0,
+          "tau2": 0.0,
+          "p_holm": 0.7840537739206219,
+          "expected_sign": 1,
+          "artefact_sign": 1,
+          "association": "not shown"
+        }
+      }
+    },
+    "brainlat_ad_moca": {
+      "cohorts": {
+        "BrainLat": {
+          "n": 25,
+          "rho_artefact_cognition": -0.31345289475155125,
+          "cognition_range": [
+            9.0,
+            22.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": 0.08679041832428613,
+              "ci95": [
+                -0.3303469674984481,
+                0.47556418870778683
+              ],
+              "p": 0.6918163135395838,
+              "rho_artefact": 0.1946153846153846,
+              "williams_t": 0.31835664782431267,
+              "williams_p": 0.7532169141384826,
+              "D": 0.10782496629109847,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_prominence": {
+              "rho_cognition": -0.06160569872125667,
+              "ci95": [
+                -0.4557317052799415,
+                0.3527167973188102
+              ],
+              "p": 0.7786988356869828,
+              "rho_artefact": -0.42846153846153845,
+              "williams_t": 1.156294571693274,
+              "williams_p": 0.2599633174597771,
+              "D": 0.4900672371827951,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.11933682519589343,
+              "ci95": [
+                -0.3007270780551064,
+                0.5006215489352241
+              ],
+              "p": 0.5848803478354416,
+              "rho_artefact": 0.26153846153846155,
+              "williams_t": 0.4270916687083959,
+              "williams_p": 0.6734634058593909,
+              "D": 0.380875286734355,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": -0.08171704535077436,
+              "ci95": [
+                -0.47160054200187684,
+                0.33489130114720594
+              ],
+              "p": 0.7090642262428837,
+              "rho_artefact": -0.03005785926300979,
+              "williams_t": -0.14998801294772818,
+              "williams_p": 0.8821406691796043,
+              "D": -0.11177490461378414,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.1344476569577111,
+              "ci95": [
+                -0.2866938948918406,
+                0.5120421183543221
+              ],
+              "p": 0.5377368040298551,
+              "rho_artefact": -0.12615384615384614,
+              "williams_t": -0.03358865116494858,
+              "williams_p": 0.973508058298052,
+              "D": -0.00829381080386496,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.0371958935675512,
+              "ci95": [
+                -0.37395560710795617,
+                0.4361286152624012
+              ],
+              "p": 0.8653775515677349,
+              "rho_artefact": 0.15,
+              "williams_t": 0.32980856786620794,
+              "williams_p": 0.7446643585034094,
+              "D": 0.11280410643244879,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": -0.005811858369929875,
+              "ci95": [
+                -0.4103557428604563,
+                0.4006433665168604
+              ],
+              "p": 0.9788764143830492,
+              "rho_artefact": 0.6846153846153846,
+              "williams_t": 3.8327448231517804,
+              "williams_p": 0.0009061138273214198,
+              "D": 0.6788035262454547,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.17939269501850214,
+              "ci95": [
+                -0.24385792258192845,
+                0.5452398351220442
+              ],
+              "p": 0.40868737297937585,
+              "rho_artefact": 0.3723076923076923,
+              "williams_t": 0.6049037792222284,
+              "williams_p": 0.5514318058926393,
+              "D": 0.5517003873261944,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": 0.038358265241537175,
+              "ci95": [
+                -0.3729539201534232,
+                0.4370707609590089
+              ],
+              "p": 0.8612086138313669,
+              "rho_artefact": 0.23923076923076922,
+              "williams_t": 0.5961918684024374,
+              "williams_p": 0.5571322331470898,
+              "D": 0.2775890344723064,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "slowing_ratio": {
+              "rho_cognition": 0.030996577972959332,
+              "ci95": [
+                -0.37928178635460114,
+                0.43108902422617285
+              ],
+              "p": 0.8876665773055262,
+              "rho_artefact": 0.16923076923076924,
+              "williams_t": 0.40512248545372265,
+              "williams_p": 0.6892999386298193,
+              "D": -0.13823419125780992,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.15614526153878264,
+              "ci95": [
+                -0.26622258507095314,
+                0.5282106887032005
+              ],
+              "p": 0.47323607392709943,
+              "rho_artefact": -0.6923076923076923,
+              "williams_t": 2.903891686420256,
+              "williams_p": 0.008231529526760095,
+              "D": 0.5361624307689097,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_theta": {
+              "rho_cognition": 0.03138403519762133,
+              "ci95": [
+                -0.37894969480190643,
+                0.43140473166052606
+              ],
+              "p": 0.8862709879870685,
+              "rho_artefact": -0.3384615384615385,
+              "williams_t": 1.3066739513955468,
+              "williams_p": 0.20481872626094666,
+              "D": 0.3698455736591598,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": 0.002324743347971952,
+              "ci95": [
+                -0.40356670223326063,
+                0.40745163464476103
+              ],
+              "p": 0.9915498163747775,
+              "rho_artefact": 0.06230769230769231,
+              "williams_t": 0.17386609094103586,
+              "williams_p": 0.8635606325690233,
+              "D": -0.05998294895972035,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_edge": {
+              "rho_cognition": -0.07400432991044041,
+              "ci95": [
+                -0.46554453821608255,
+                0.34176282506205363
+              ],
+              "p": 0.7355428626313975,
+              "rho_artefact": -0.26692307692307693,
+              "williams_t": 0.5774831176248878,
+              "williams_p": 0.5694767201755957,
+              "D": 0.34092740683351735,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.01976031845776157,
+              "ci95": [
+                -0.3888666801711462,
+                0.4218906967479637
+              ],
+              "p": 0.9282598113027203,
+              "rho_artefact": 0.34923076923076923,
+              "williams_t": 1.005757224732319,
+              "williams_p": 0.3254670806889126,
+              "D": 0.3294704507730077,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        }
+      }
+    },
+    "wide_band_ds004504_patients": {
+      "cohorts": {
+        "ds004504": {
+          "n": 58,
+          "rho_artefact_cognition": 0.11007933915090856,
+          "cognition_range": [
+            4.0,
+            27.0
+          ],
+          "concepts": {
+            "pdr_frequency": {
+              "rho_cognition": -0.0030008762294284315,
+              "ci95": [
+                -0.2706899867063849,
+                0.2651190005333894
+              ],
+              "p": 0.982911647638377,
+              "rho_artefact": 0.23688835067482192,
+              "williams_t": 1.1818137343453472,
+              "williams_p": 0.24245793299893936,
+              "D": 0.23988922690425035,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_prominence": {
+              "rho_cognition": -0.017132800942848803,
+              "ci95": [
+                -0.28373718236986584,
+                0.25193029028843866
+              ],
+              "p": 0.9026640283168635,
+              "rho_artefact": -0.268203366908267,
+              "williams_t": 1.4302648971288474,
+              "williams_p": 0.15840205649728123,
+              "D": 0.2853361678511158,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "pdr_variability": {
+              "rho_cognition": 0.08830990717583798,
+              "ci95": [
+                -0.18394883806969597,
+                0.3479837556131202
+              ],
+              "p": 0.5274162600818363,
+              "rho_artefact": 0.13126768199991834,
+              "williams_t": 0.23885074897659828,
+              "williams_p": 0.8121254828764228,
+              "D": 0.21957758917575632,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "posterior_maximality": {
+              "rho_cognition": 0.20003950585749583,
+              "ci95": [
+                -0.07171032175219615,
+                0.4441437195424268
+              ],
+              "p": 0.14781569515068194,
+              "rho_artefact": -0.015122763707561795,
+              "williams_t": -0.9277305187381135,
+              "williams_p": 0.3576756479848524,
+              "D": 0.18491674214993403,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_alpha": {
+              "rho_cognition": 0.006353802646896929,
+              "ci95": [
+                -0.2619989118771817,
+                0.2737944754634548
+              ],
+              "p": 0.9638278163424031,
+              "rho_artefact": 0.10341756592016521,
+              "williams_t": 0.5372502157486644,
+              "williams_p": 0.5933018202938054,
+              "D": -0.10977136856706214,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "ap_gradient_freq": {
+              "rho_cognition": 0.03415627310158161,
+              "ci95": [
+                -0.23590919313047623,
+                0.29932398349191397
+              ],
+              "p": 0.8073206217708515,
+              "rho_artefact": -0.2047325606831459,
+              "williams_t": 0.8566527835721574,
+              "williams_p": 0.3954225121111943,
+              "D": -0.23888883378472753,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_alpha": {
+              "rho_cognition": 0.005355927277392039,
+              "ci95": [
+                -0.26292807835540555,
+                0.27287112054460405
+              ],
+              "p": 0.969505812621669,
+              "rho_artefact": 0.058813536326075076,
+              "williams_t": 0.29491123692035487,
+              "williams_p": 0.7691925578801517,
+              "D": 0.06416946360346712,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "asymmetry_freq": {
+              "rho_cognition": 0.21185541148646714,
+              "ci95": [
+                -0.05942408343498984,
+                0.45399455270275196
+              ],
+              "p": 0.12469482780025937,
+              "rho_artefact": 0.16800740608609455,
+              "williams_t": -0.2482753935609614,
+              "williams_p": 0.804863088446564,
+              "D": 0.3798628175725617,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "theta_alpha_ratio": {
+              "rho_cognition": -0.034940653834557224,
+              "ci95": [
+                -0.30003877299212073,
+                0.23516744316274485
+              ],
+              "p": 0.802982369992873,
+              "rho_artefact": -0.10023219032915277,
+              "williams_t": 0.361275150466727,
+              "williams_p": 0.7193034534213798,
+              "D": -0.13517284416371,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "slowing_ratio": {
+              "rho_cognition": -0.21533492079637184,
+              "ci95": [
+                -0.4568841553304859,
+                0.055790338752959336
+              ],
+              "p": 0.1184330485927665,
+              "rho_artefact": -0.29562760770477603,
+              "williams_t": 0.46586893001342644,
+              "williams_p": 0.643183005222338,
+              "D": 0.08029268690840419,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_alpha": {
+              "rho_cognition": 0.12031427802341424,
+              "ci95": [
+                -0.15250825435740198,
+                0.37609823471323556
+              ],
+              "p": 0.38818211850612183,
+              "rho_artefact": -0.181540945164929,
+              "williams_t": 0.30781120855988076,
+              "williams_p": 0.7594101401779754,
+              "D": 0.06122666714151476,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "rel_theta": {
+              "rho_cognition": 0.06945566493322033,
+              "ci95": [
+                -0.20221378955384137,
+                0.331199555768509
+              ],
+              "p": 0.6195157285076094,
+              "rho_artefact": -0.4257706886703239,
+              "williams_t": 1.9105799487217328,
+              "williams_p": 0.061374174661622094,
+              "D": 0.4952263536035443,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "aperiodic_exponent": {
+              "rho_cognition": -0.08088036948323607,
+              "ci95": [
+                -0.3413897347042251,
+                0.191168682170516
+              ],
+              "p": 0.5628965641316734,
+              "rho_artefact": -0.8180051171313194,
+              "williams_t": 6.4176137522214685,
+              "williams_p": 3.623943456432244e-08,
+              "D": 0.7371247476480833,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_edge": {
+              "rho_cognition": 0.14563884755275577,
+              "ci95": [
+                -0.12723218346301018,
+                0.3980159426546306
+              ],
+              "p": 0.29512887253088327,
+              "rho_artefact": 0.8097676425099833,
+              "williams_t": 5.647705140478081,
+              "williams_p": 6.220760553343752e-07,
+              "D": -0.9554064900627391,
+              "p_holm_within_cohort_unplanned": 1.0
+            },
+            "spectral_entropy": {
+              "rho_cognition": 0.22458394158842748,
+              "ci95": [
+                -0.04609629242551956,
+                0.4645404158815294
+              ],
+              "p": 0.10294180925976136,
+              "rho_artefact": 0.6595631318882881,
+              "williams_t": 3.0706555874643793,
+              "williams_p": 0.003340419447063203,
+              "D": 0.4349791902998606,
+              "p_holm_within_cohort_unplanned": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "amplitude": {
+    "cohorts": {
+      "ds004504": {
+        "n": 58,
+        "rho_artefact_cognition": 0.11007933915090856,
+        "cognition_range": [
+          4.0,
+          27.0
+        ],
+        "concepts": {
+          "amp_posterior_maximality": {
+            "rho_cognition": -0.21452118498260042,
+            "ci95": [
+              -0.4562088345013486,
+              0.05664078875895878
+            ],
+            "p": 0.11987577177905942,
+            "rho_artefact": -0.0410179787641327,
+            "williams_t": -0.9757507861010676,
+            "williams_p": 0.3335390176104762,
+            "D": 0.25553916374673313,
+            "p_holm_within_cohort_unplanned": 0.23975154355811884
+          },
+          "amp_ap_gradient_alpha": {
+            "rho_cognition": -0.02530494197764377,
+            "ci95": [
+              -0.2912372714375392,
+              0.24425770301349106
+            ],
+            "p": 0.8566409842072684,
+            "rho_artefact": -0.2224477341603081,
+            "williams_t": 1.1107206053329728,
+            "williams_p": 0.2716099698762209,
+            "D": 0.24775267613795188,
+            "p_holm_within_cohort_unplanned": 0.8566409842072684
+          },
+          "amp_asymmetry_alpha": {
+            "rho_cognition": 0.2722232528086217,
+            "ci95": [
+              0.004656090518781534,
+              0.5034156591493999
+            ],
+            "p": 0.046235947895777944,
+            "rho_artefact": -0.151541756766712,
+            "williams_t": -0.6196667477706412,
+            "williams_p": 0.5380832220346776,
+            "D": -0.4237650095753337,
+            "p_holm_within_cohort_unplanned": 0.13870784368733383
+          }
+        }
+      },
+      "P-ADIC": {
+        "n": 42,
+        "rho_artefact_cognition": 0.061913696752535885,
+        "cognition_range": [
+          3.0,
+          30.0
+        ],
+        "concepts": {
+          "amp_posterior_maximality": {
+            "rho_cognition": 0.19784757426827412,
+            "ci95": [
+              -0.12202696944127034,
+              0.48048988215410937
+            ],
+            "p": 0.22394050733319415,
+            "rho_artefact": -0.1294060448910137,
+            "williams_t": -0.299956934563783,
+            "williams_p": 0.7658030106141047,
+            "D": -0.06844152937726042,
+            "p_holm_within_cohort_unplanned": 0.4478810146663883
+          },
+          "amp_ap_gradient_alpha": {
+            "rho_cognition": 0.29689323875822327,
+            "ci95": [
+              -0.017018864224281425,
+              0.557527729763512
+            ],
+            "p": 0.06334543833795318,
+            "rho_artefact": 0.10412446317154202,
+            "williams_t": -0.9161427356024555,
+            "williams_p": 0.3652224949997349,
+            "D": -0.40101770192976527,
+            "p_holm_within_cohort_unplanned": 0.19003631501385954
+          },
+          "amp_asymmetry_alpha": {
+            "rho_cognition": 0.0363194520319994,
+            "ci95": [
+              -0.2791814726172835,
+              0.3447427069537627
+            ],
+            "p": 0.825560381629874,
+            "rho_artefact": 0.21935013370067255,
+            "williams_t": 0.8526694827742085,
+            "williams_p": 0.399048932260913,
+            "D": 0.18303068166867315,
+            "p_holm_within_cohort_unplanned": 0.825560381629874
+          }
+        }
+      }
+    },
+    "pooled": {
+      "amp_posterior_maximality": {
+        "rho": -0.0177277006706564,
+        "ci95": [
+          -0.4031272334892941,
+          0.37301278207246874
+        ],
+        "p": 0.9323974982276895,
+        "fixed_rho": -0.04242344303476214,
+        "fixed_ci95": [
+          -0.2465159412634087,
+          0.16527212354768744
+        ],
+        "fixed_p": 0.6909191059973909,
+        "Q": 3.7397906720179375,
+        "I2": 0.7326053547643044,
+        "tau2": 0.06412359079950813,
+        "p_holm": 0.9323974982276895,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": 0.1211216421314592,
+        "D_ci95": [
+          -0.19834839087656014,
+          0.42265022371695976
+        ],
+        "D_p": 0.44715528447155284,
+        "D_p_holm": 0.8943105689431057,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "amp_ap_gradient_alpha": {
+        "rho": 0.1282981886690373,
+        "ci95": [
+          -0.1925785741666804,
+          0.42438814245477546
+        ],
+        "p": 0.43517264674043443,
+        "fixed_rho": 0.11318490619842403,
+        "fixed_ci95": [
+          -0.09528901824831798,
+          0.3121474995384818
+        ],
+        "fixed_p": 0.286995356401634,
+        "Q": 2.3465262791680397,
+        "I2": 0.5738381415636437,
+        "tau2": 0.0315148529440611,
+        "p_holm": 0.8703452934808689,
+        "expected_sign": 1,
+        "artefact_sign": -1,
+        "association": "not shown",
+        "D": -0.021418012634824374,
+        "D_ci95": [
+          -0.33803427070972,
+          0.28114862247090894
+        ],
+        "D_p": 0.8897110288971103,
+        "D_p_holm": 0.8943105689431057,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      },
+      "amp_asymmetry_alpha": {
+        "rho": 0.17162328390847667,
+        "ci95": [
+          -0.06269212809709715,
+          0.3880072138799951
+        ],
+        "p": 0.1501780773897993,
+        "fixed_rho": 0.17555286942349776,
+        "fixed_ci95": [
+          -0.03184980478772265,
+          0.3684612083065308
+        ],
+        "fixed_p": 0.09659898863083266,
+        "Q": 1.260737787309866,
+        "I2": 0.2068136530326599,
+        "tau2": 0.006102452771369085,
+        "p_holm": 0.4505342321693979,
+        "expected_sign": 1,
+        "artefact_sign": 1,
+        "association": "not shown",
+        "D": -0.1720093504421819,
+        "D_ci95": [
+          -0.4230344047666598,
+          0.09599915199081496
+        ],
+        "D_p": 0.19978002199780023,
+        "D_p_holm": 0.5993400659934007,
+        "verdict": "unresolved",
+        "nominal_verdict": "unresolved"
+      }
+    }
+  },
+  "validity_vs_use": {
+    "CN_vs_AD": {
+      "n": 14,
+      "rho": 0.14785921742704325,
+      "p": 0.6139481393150922,
+      "published_rho": 0.08683795309207303,
+      "published_p": 0.7678547663461656
+    },
+    "CN_vs_dementia": {
+      "n": 14,
+      "rho": 0.40133216158768886,
+      "p": 0.15494620553749752,
+      "published_rho": 0.22765625540354278,
+      "published_p": 0.43376978414492207
+    },
+    "CN_vs_MCI": {
+      "n": 14,
+      "rho": -0.4735218262521862,
+      "p": 0.08720878405946417,
+      "published_rho": -0.24019223070763066,
+      "published_p": 0.4081582068554268
+    },
+    "CN_vs_impaired": {
+      "n": 14,
+      "rho": 0.10293952744612744,
+      "p": 0.7261987727337456,
+      "published_rho": 0.18071605929431261,
+      "published_p": 0.5364040951298981
+    }
+  },
+  "between_session": {
+    "n": 68,
+    "statistic": "ICC(3,1)",
+    "median": 0.8088622466049398,
+    "concepts": {
+      "pdr_frequency": {
+        "icc": 0.9511336582285606,
+        "ci95": [
+          0.9226995600788914,
+          0.969765903012557
+        ]
+      },
+      "pdr_prominence": {
+        "icc": 0.8734943361915037,
+        "ci95": [
+          0.7632832703813764,
+          0.9368333670196747
+        ]
+      },
+      "pdr_variability": {
+        "icc": 0.6289363002332495,
+        "ci95": [
+          0.38376771016817396,
+          0.7917125436403857
+        ]
+      },
+      "posterior_maximality": {
+        "icc": 0.5926440881488602,
+        "ci95": [
+          0.38846534166831537,
+          0.7581292141834384
+        ]
+      },
+      "ap_gradient_alpha": {
+        "icc": 0.6501381825829855,
+        "ci95": [
+          0.4263924979689471,
+          0.8154013826704657
+        ]
+      },
+      "ap_gradient_freq": {
+        "icc": 0.3579109403145959,
+        "ci95": [
+          0.12677214165214798,
+          0.5166025325151448
+        ]
+      },
+      "asymmetry_alpha": {
+        "icc": 0.4853606523541323,
+        "ci95": [
+          0.29042374052520264,
+          0.6659394484032319
+        ]
+      },
+      "asymmetry_freq": {
+        "icc": 0.7133756569429472,
+        "ci95": [
+          0.5632719449179902,
+          0.8241708380058709
+        ]
+      },
+      "theta_alpha_ratio": {
+        "icc": 0.9591779055503539,
+        "ci95": [
+          0.9276120590687189,
+          0.9768006665860537
+        ]
+      },
+      "slowing_ratio": {
+        "icc": 0.8578408735367956,
+        "ci95": [
+          0.7687575700264747,
+          0.9194314022386085
+        ]
+      },
+      "rel_alpha": {
+        "icc": 0.888519088638981,
+        "ci95": [
+          0.8072584529059318,
+          0.942789164100133
+        ]
+      },
+      "rel_theta": {
+        "icc": 0.9375131712146781,
+        "ci95": [
+          0.8893750112775343,
+          0.9655341631999068
+        ]
+      },
+      "aperiodic_exponent": {
+        "icc": 0.9154597556013058,
+        "ci95": [
+          0.8606695810149438,
+          0.9502340355555381
+        ]
+      },
+      "spectral_edge": {
+        "icc": 0.8088622466049398,
+        "ci95": [
+          0.6828231261115748,
+          0.9001690714052514
+        ]
+      },
+      "spectral_entropy": {
+        "icc": 0.7967260917619865,
+        "ci95": [
+          0.6594934435651181,
+          0.8926154262406865
+        ]
+      }
+    }
+  }
+}
